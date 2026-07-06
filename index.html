@@ -1,2147 +1,1082 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dan Reynolds — Official Artist Platform</title>
-<meta name="description" content="Official management platform for Dan Reynolds — musician, frontman of Imagine Dragons, advocate. Tour dates, booking, press kit, and news.">
-<meta name="keywords" content="Dan Reynolds, Imagine Dragons, booking, tour dates, press kit, brand partnership">
-<meta name="author" content="Dan Reynolds Management">
-<meta property="og:title" content="Dan Reynolds — Official Artist Platform">
-<meta property="og:description" content="Tour dates, music, press kit, and booking for Dan Reynolds.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0a0908">
-<link rel="canonical" href="https://www.danreynolds-official.com/">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MusicGroup",
-  "name": "Dan Reynolds",
-  "url": "https://www.danreynolds-official.com/",
-  "genre": "Rock",
-  "sameAs": [
-    "https://www.instagram.com/",
-    "https://twitter.com/",
-    "https://www.youtube.com/",
-    "https://open.spotify.com/"
-  ]
-}
-</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Desired Scents — Luxury Fragrances</title>
+<meta name="description" content="Desired Scents — a cinematic luxury fragrance house. Discover rare accords, curated collections, and your signature scent." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   DESIGN TOKENS
-   ============================================================ */
-:root{
-  --black:#0a0908;
-  --charcoal:#161310;
-  --panel:#1c1815;
-  --panel-light:#241f1a;
-  --bone:#e8e3d9;
-  --bone-dim:#a8a193;
-  --bronze:#8b6f47;
-  --brass:#c9a876;
-  --brass-bright:#e0c08e;
-  --ember:#ff4d2e;
-  --ember-dim:#7a2818;
-  --line: rgba(201,168,118,0.14);
-  --shadow: 0 20px 60px rgba(0,0,0,0.5);
+  /* ---------- Design tokens ---------- */
+  :root{
+    --bg:#07070a;
+    --bg-2:#0d0d12;
+    --ash:#1a1a20;
+    --ash-2:#2a2a33;
+    --line:rgba(255,255,255,.08);
+    --ink:#f5f2ea;
+    --ink-dim:#a8a29a;
+    --gold:#c9a961;
+    --gold-2:#e6c987;
+    --gold-soft:rgba(201,169,97,.15);
+    --danger:#e06b5b;
+    --radius:18px;
+    --shadow-soft:0 30px 80px -30px rgba(0,0,0,.7);
+    --glass:rgba(20,20,26,.55);
+    --blur:saturate(160%) blur(18px);
+    --serif:"Cormorant Garamond",serif;
+    --display:"Italiana",serif;
+    --sans:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+  body{-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{max-width:100%;display:block}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
+  .display{font-family:var(--display);letter-spacing:.08em}
 
-  --font-display:'Bebas Neue', sans-serif;
-  --font-body:'Inter', -apple-system, sans-serif;
-  --font-mono:'JetBrains Mono', monospace;
+  /* ---------- Ambient background ---------- */
+  .aura{position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 15% 10%,rgba(201,169,97,.15),transparent 60%),
+      radial-gradient(700px 500px at 85% 30%,rgba(120,60,200,.08),transparent 60%),
+      radial-gradient(800px 600px at 50% 100%,rgba(201,169,97,.08),transparent 60%),
+      #07070a;
+    filter:blur(20px);animation:drift 30s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate3d(0,-3%,0) rotate(2deg)}}
+  .grain{position:fixed;inset:0;z-index:-1;opacity:.06;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
-  --maxw: 1280px;
-  --pad: clamp(20px, 5vw, 64px);
-  --ease: cubic-bezier(.16,.84,.32,1);
-}
+  /* ---------- Nav ---------- */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:50;
+    padding:18px 32px;display:flex;align-items:center;justify-content:space-between;
+    backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+    background:linear-gradient(180deg,rgba(7,7,10,.75),rgba(7,7,10,.15));
+    border-bottom:1px solid transparent;transition:.35s ease}
+  header.nav.scrolled{border-bottom-color:var(--line);background:rgba(7,7,10,.8)}
+  .brand{font-family:var(--display);font-size:22px;letter-spacing:.28em}
+  .brand span{color:var(--gold)}
+  nav.links{display:flex;gap:34px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim)}
+  nav.links a{position:relative;padding:6px 0;transition:.25s}
+  nav.links a:hover{color:var(--ink)}
+  nav.links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:.35s}
+  nav.links a:hover::after{right:0}
+  .nav-actions{display:flex;gap:14px;align-items:center}
+  .icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--line);transition:.25s;position:relative}
+  .icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .icon-btn .badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:20px;
+    background:var(--gold);color:#111;font-size:10px;font-weight:600;display:grid;place-items:center;font-family:var(--sans)}
+  .hamburger{display:none}
 
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto;}
-  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
-}
+  /* ---------- Hero ---------- */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+    padding:140px 8vw 80px;gap:60px;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+  .eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(52px,8vw,120px);line-height:.95;font-weight:300}
+  .hero h1 em{font-family:var(--display);font-style:normal;color:var(--gold-2);display:block}
+  .hero p.lead{margin-top:26px;max-width:520px;color:var(--ink-dim);font-size:17px;font-family:var(--serif);font-style:italic;font-size:20px}
+  .hero-cta{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+  .btn{padding:16px 28px;border-radius:999px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;transition:.3s;display:inline-flex;align-items:center;gap:10px}
+  .btn.primary{background:var(--gold);color:#111}
+  .btn.primary:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 20px 40px -15px rgba(201,169,97,.5)}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-stats{display:flex;gap:44px;margin-top:60px}
+  .hero-stats div{border-left:1px solid var(--line);padding-left:16px}
+  .hero-stats b{font-family:var(--serif);font-size:32px;color:var(--gold-2);display:block;font-weight:500}
+  .hero-stats span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
 
-body{
-  background:var(--black);
-  color:var(--bone);
-  font-family:var(--font-body);
-  line-height:1.6;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
+  .hero-visual{position:relative;height:70vh;min-height:520px;display:grid;place-items:center}
+  .bottle-stage{position:relative;width:100%;height:100%;perspective:1200px}
+  .bottle{position:absolute;inset:0;margin:auto;width:280px;height:440px;
+    background:linear-gradient(160deg,#1a1a22 0%,#0a0a0f 60%,#000 100%);
+    border-radius:22px 22px 30px 30px / 30px 30px 60px 60px;
+    box-shadow:inset 0 -60px 80px rgba(0,0,0,.9),inset 20px 0 50px rgba(255,255,255,.05),0 60px 120px -20px rgba(0,0,0,.8);
+    animation:float 6s ease-in-out infinite;overflow:hidden}
+  .bottle::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:110px;height:70px;background:linear-gradient(180deg,#0a0a0f,#000);border-radius:6px 6px 0 0;top:-60px;
+    box-shadow:0 4px 0 var(--gold),inset 0 -2px 4px rgba(255,255,255,.08)}
+  .bottle::after{content:"";position:absolute;inset:20px;border:1px solid var(--gold);border-radius:14px;pointer-events:none;opacity:.6}
+  .bottle .label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:70%;padding:30px 0;
+    border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+  .bottle .label .n{font-family:var(--display);font-size:26px;letter-spacing:.3em;color:var(--gold-2)}
+  .bottle .label .s{font-family:var(--serif);font-style:italic;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px}
+  .bottle .shine{position:absolute;top:0;left:-40%;width:40%;height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.12),transparent);animation:shine 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-14px)}}
+  @keyframes shine{0%,100%{left:-40%}50%{left:120%}}
+  .orbit{position:absolute;inset:0;border:1px dashed rgba(201,169,97,.18);border-radius:50%;animation:spin 40s linear infinite}
+  .orbit.o2{inset:8%;animation-duration:60s;animation-direction:reverse;border-color:rgba(255,255,255,.05)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .petal{position:absolute;width:110px;height:110px;border-radius:50% 10% 50% 10%;
+    background:radial-gradient(circle at 30% 30%,#8b5a2b,#3a2410);opacity:.85;filter:blur(1px);animation:sway 8s ease-in-out infinite}
+  .petal.p1{top:8%;right:12%;transform:rotate(30deg)}
+  .petal.p2{bottom:12%;right:6%;width:150px;height:150px;transform:rotate(-20deg);animation-delay:-3s}
+  .petal.p3{top:22%;left:6%;width:80px;height:80px;transform:rotate(120deg);animation-delay:-1s;opacity:.5}
+  @keyframes sway{50%{transform:translate(6px,-10px) rotate(35deg)}}
 
-img{max-width:100%;display:block;}
-a{color:inherit;text-decoration:none;}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
-ul{list-style:none;}
+  /* ---------- Sections ---------- */
+  section{padding:120px 8vw;position:relative}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:40px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(38px,5vw,72px);line-height:1;font-weight:300}
+  .section-head h2 em{font-family:var(--display);font-style:normal;color:var(--gold-2)}
+  .section-head p{max-width:420px;color:var(--ink-dim);font-family:var(--serif);font-style:italic;font-size:18px}
 
-::selection{background:var(--brass);color:var(--black);}
+  /* Filters */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+  .chip{padding:10px 20px;border-radius:999px;border:1px solid var(--line);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);transition:.25s}
+  .chip.active,.chip:hover{border-color:var(--gold);color:var(--gold)}
 
-/* focus visibility for accessibility */
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
-  outline:2px solid var(--brass-bright);
-  outline-offset:3px;
-  border-radius:2px;
-}
+  /* Product grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px}
+  .card{position:relative;padding:32px 24px 28px;border-radius:var(--radius);
+    background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+    border:1px solid var(--line);overflow:hidden;transition:.4s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+  .card:hover{transform:translateY(-8px);border-color:rgba(201,169,97,.4);box-shadow:var(--shadow-soft)}
+  .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(135deg,transparent 30%,rgba(201,169,97,.25),transparent 70%);
+    opacity:0;transition:.4s;-webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+    -webkit-mask-composite:xor;mask-composite:exclude;padding:1px}
+  .card:hover::before{opacity:1}
+  .card .thumb{aspect-ratio:1/1.15;border-radius:12px;position:relative;overflow:hidden;margin-bottom:24px;
+    background:radial-gradient(ellipse at 50% 30%,#252530 0%,#0a0a0f 70%)}
+  .card .mini-bottle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:110px;height:170px;border-radius:14px 14px 20px 20px;
+    background:linear-gradient(160deg,#20202a,#000);
+    box-shadow:inset 0 -30px 40px rgba(0,0,0,.9),inset 15px 0 30px rgba(255,255,255,.04);
+    transition:.5s}
+  .card .mini-bottle::before{content:"";position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+    width:44px;height:28px;background:#000;border-radius:4px 4px 0 0;box-shadow:0 2px 0 var(--gold)}
+  .card:hover .mini-bottle{transform:translate(-50%,-55%) scale(1.05)}
+  .card .mini-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-family:var(--display);font-size:9px;letter-spacing:.3em;color:var(--gold-2);text-align:center;width:80%;
+    border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:6px 0}
+  .card .tag{position:absolute;top:14px;left:14px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+    padding:5px 10px;border:1px solid var(--gold);border-radius:999px;background:rgba(0,0,0,.4);z-index:2}
+  .card .fav{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);
+    display:grid;place-items:center;border:1px solid var(--line);z-index:2;transition:.25s}
+  .card .fav:hover,.card .fav.on{color:var(--gold);border-color:var(--gold)}
+  .card h3{font-size:22px;margin-bottom:4px}
+  .card .meta{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:16px}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .price{font-family:var(--serif);font-size:26px;color:var(--gold-2);font-weight:500}
+  .price small{font-size:14px;color:var(--ink-dim);margin-right:4px}
+  .add{padding:10px 18px;border-radius:999px;background:var(--ink);color:#111;font-size:10px;letter-spacing:.24em;text-transform:uppercase;transition:.25s}
+  .add:hover{background:var(--gold)}
 
-.skip-link{
-  position:absolute; left:-9999px; top:0;
-  background:var(--brass); color:var(--black); padding:12px 20px; z-index:10000; font-weight:600;
-}
-.skip-link:focus{left:12px; top:12px;}
+  /* DNA */
+  .dna{margin-top:14px;display:grid;gap:8px}
+  .dna-row{display:grid;grid-template-columns:60px 1fr 30px;align-items:center;gap:10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+  .dna-bar{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;position:relative}
+  .dna-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:2px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
 
-/* ============================================================
-   UTILITY / LAYOUT
-   ============================================================ */
-.wrap{max-width:var(--maxw); margin:0 auto; padding-left:var(--pad); padding-right:var(--pad);}
-.section{padding:clamp(70px,12vw,140px) 0;}
-.section-charcoal{background:var(--charcoal);}
+  /* Story section */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .story-visual{aspect-ratio:4/5;border-radius:var(--radius);position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#1a1a22,#000);border:1px solid var(--line)}
+  .story-visual .glow{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(201,169,97,.3),transparent 60%)}
+  .story-visual .num{position:absolute;bottom:30px;left:30px;font-family:var(--display);font-size:120px;color:var(--gold);opacity:.15;line-height:1}
+  .story-visual .cap{position:absolute;bottom:30px;right:30px;font-family:var(--serif);font-style:italic;font-size:18px;max-width:60%;text-align:right}
+  .story h2{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:24px;font-weight:300}
+  .story h2 em{font-family:var(--display);color:var(--gold-2);font-style:normal}
+  .story p{color:var(--ink-dim);margin-bottom:18px;font-size:16px}
+  .story .btn{margin-top:20px}
 
-.eyebrow{
-  font-family:var(--font-mono);
-  font-size:12px;
-  letter-spacing:0.22em;
-  text-transform:uppercase;
-  color:var(--brass);
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:18px;
-}
-.eyebrow::before{
-  content:'';
-  width:28px; height:1px;
-  background:var(--brass);
-  display:inline-block;
-}
+  /* Notes composer */
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .note-card{padding:36px 28px;border-radius:var(--radius);border:1px solid var(--line);background:var(--glass);backdrop-filter:var(--blur);
+    text-align:center;transition:.3s}
+  .note-card:hover{border-color:var(--gold);transform:translateY(-6px)}
+  .note-card .ico{font-family:var(--display);font-size:36px;color:var(--gold);margin-bottom:14px}
+  .note-card h4{font-size:22px;margin-bottom:10px}
+  .note-card p{color:var(--ink-dim);font-size:14px}
+  .note-card ul{list-style:none;margin-top:14px;font-size:12px;color:var(--gold-2);letter-spacing:.15em;text-transform:uppercase}
+  .note-card ul li{padding:4px 0;border-top:1px solid var(--line)}
+  .note-card ul li:first-child{border:0}
 
-h1,h2,h3,h4{
-  font-family:var(--font-display);
-  letter-spacing:0.01em;
-  font-weight:400;
-  line-height:1.02;
-  text-transform:uppercase;
-}
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+  .quote{padding:36px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:var(--blur);position:relative}
+  .quote::before{content:"“";position:absolute;top:-10px;left:20px;font-family:var(--display);font-size:100px;color:var(--gold);line-height:1;opacity:.5}
+  .quote p{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;margin-bottom:24px;color:var(--ink)}
+  .quote .who{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim)}
+  .quote .who b{color:var(--gold-2);font-weight:500;display:block;margin-bottom:4px;font-family:var(--serif);font-size:16px;letter-spacing:.05em;text-transform:none}
 
-h2.section-title{
-  font-size:clamp(36px, 6vw, 72px);
-  color:var(--bone);
-  margin-bottom:16px;
-}
-h2.section-title em{
-  font-style:normal;
-  color:var(--brass);
-}
+  /* Newsletter */
+  .news{margin:60px 8vw 0;padding:80px 60px;border-radius:calc(var(--radius) * 2);
+    background:linear-gradient(135deg,rgba(201,169,97,.12),rgba(20,20,26,.6));
+    border:1px solid rgba(201,169,97,.25);backdrop-filter:var(--blur);text-align:center;position:relative;overflow:hidden}
+  .news::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(201,169,97,.2),transparent 60%);pointer-events:none}
+  .news h2{font-size:clamp(32px,4vw,56px);font-weight:300;margin-bottom:14px}
+  .news h2 em{font-family:var(--display);color:var(--gold-2);font-style:normal}
+  .news p{color:var(--ink-dim);max-width:520px;margin:0 auto 30px;font-family:var(--serif);font-style:italic;font-size:18px}
+  .news form{display:flex;gap:10px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center;position:relative}
+  .news input{flex:1;min-width:220px;padding:16px 22px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid var(--line);color:var(--ink);font:inherit;outline:none;transition:.25s}
+  .news input:focus{border-color:var(--gold)}
+  .news .msg{margin-top:14px;font-size:12px;color:var(--gold-2);min-height:16px;letter-spacing:.15em;text-transform:uppercase}
 
-.section-sub{
-  max-width:620px;
-  color:var(--bone-dim);
-  font-size:16px;
-  margin-bottom:56px;
-}
+  /* Footer */
+  footer{margin-top:80px;padding:60px 8vw 30px;border-top:1px solid var(--line);background:#050508}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:50px}
+  footer h5{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-family:var(--sans);font-weight:500}
+  footer ul{list-style:none;display:grid;gap:12px}
+  footer li a{color:var(--ink-dim);font-size:14px;transition:.2s}
+  footer li a:hover{color:var(--gold)}
+  footer .brand{font-size:28px;margin-bottom:18px}
+  footer .about-txt{color:var(--ink-dim);font-family:var(--serif);font-style:italic;max-width:340px;font-size:16px}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:30px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-dim);letter-spacing:.1em}
 
-.btn{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-family:var(--font-mono);
-  font-size:13px;
-  letter-spacing:0.12em;
-  text-transform:uppercase;
-  padding:16px 30px;
-  border:1px solid var(--brass);
-  color:var(--bone);
-  background:transparent;
-  position:relative;
-  overflow:hidden;
-  transition:color .4s var(--ease), border-color .4s var(--ease);
-  white-space:nowrap;
-}
-.btn::before{
-  content:'';
-  position:absolute; inset:0;
-  background:var(--brass);
-  transform:translateX(-101%);
-  transition:transform .45s var(--ease);
-  z-index:-1;
-}
-.btn:hover::before, .btn:focus-visible::before{transform:translateX(0);}
-.btn:hover, .btn:focus-visible{color:var(--black);}
-.btn-solid{
-  background:var(--brass);
-  color:var(--black);
-  border-color:var(--brass);
-}
-.btn-solid::before{background:var(--black);}
-.btn-solid:hover, .btn-solid:focus-visible{color:var(--bone);}
-.btn-ember{border-color:var(--ember);}
-.btn-ember::before{background:var(--ember);}
-.btn-ember:hover{color:var(--black);}
+  /* ---------- Drawers / Modals ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:90;opacity:0;pointer-events:none;transition:.3s}
+  .overlay.on{opacity:1;pointer-events:auto}
 
-.divider{
-  height:1px;
-  background:linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
-}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#0d0d12;border-left:1px solid var(--line);
+    z-index:100;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+  .drawer.on{transform:translateX(0)}
+  .drawer header{padding:28px 30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .drawer header h3{font-size:24px}
+  .drawer .body{flex:1;overflow-y:auto;padding:20px 30px}
+  .drawer .foot{padding:24px 30px;border-top:1px solid var(--line);background:#08080c}
+  .drawer .close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+  .drawer .close:hover{border-color:var(--gold);color:var(--gold)}
 
-/* ============================================================
-   WAVEFORM SIGNATURE ELEMENT
-   ============================================================ */
-.waveform{
-  display:flex;
-  align-items:center;
-  gap:3px;
-  height:24px;
-}
-.waveform span{
-  width:3px;
-  background:var(--brass);
-  border-radius:1px;
-  animation:wave 1.2s ease-in-out infinite;
-}
-.waveform span:nth-child(1){height:40%; animation-delay:-1.1s;}
-.waveform span:nth-child(2){height:80%; animation-delay:-0.9s;}
-.waveform span:nth-child(3){height:55%; animation-delay:-0.7s;}
-.waveform span:nth-child(4){height:100%; animation-delay:-0.5s;}
-.waveform span:nth-child(5){height:65%; animation-delay:-0.3s;}
-.waveform span:nth-child(6){height:35%; animation-delay:-0.1s;}
-@keyframes wave{
-  0%,100%{transform:scaleY(0.4);}
-  50%{transform:scaleY(1);}
-}
+  .line-item{display:grid;grid-template-columns:70px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+  .line-item .li-thumb{width:70px;height:80px;border-radius:8px;background:linear-gradient(160deg,#20202a,#000);position:relative;overflow:hidden}
+  .line-item .li-thumb::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:44px;border-radius:5px 5px 8px 8px;background:linear-gradient(160deg,#111,#000);box-shadow:0 -6px 0 var(--gold)}
+  .line-item h4{font-size:17px;margin-bottom:4px}
+  .line-item .li-meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+  .qty{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+  .qty button{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:12px}
+  .qty button:hover{border-color:var(--gold);color:var(--gold)}
+  .li-price{font-family:var(--serif);color:var(--gold-2);font-size:18px;text-align:right}
+  .li-remove{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:6px}
+  .li-remove:hover{color:var(--danger)}
+  .totals{display:grid;gap:8px;margin-bottom:20px;font-size:14px;color:var(--ink-dim)}
+  .totals .grand{display:flex;justify-content:space-between;padding-top:14px;margin-top:6px;border-top:1px solid var(--line);color:var(--ink);font-family:var(--serif);font-size:22px}
+  .totals .grand b{color:var(--gold-2);font-weight:500}
+  .empty{text-align:center;padding:80px 20px;color:var(--ink-dim)}
+  .empty .display{font-size:60px;color:var(--gold);opacity:.4;margin-bottom:20px}
 
-.section-divider-wave{
-  display:flex; justify-content:center; padding:0 0 0 0;
-  opacity:0.5;
-}
+  /* Modal */
+  .modal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.3s}
+  .modal.on{opacity:1;pointer-events:auto}
+  .modal-inner{background:#0d0d12;border:1px solid var(--line);border-radius:var(--radius);max-width:900px;width:100%;max-height:90vh;overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;transform:scale(.96);transition:.3s}
+  .modal.on .modal-inner{transform:scale(1)}
+  .modal-visual{background:radial-gradient(ellipse at 50% 30%,#252530,#0a0a0f);position:relative;min-height:360px;display:grid;place-items:center}
+  .modal-visual .mini-bottle{position:relative;width:150px;height:230px;left:auto;top:auto;transform:none}
+  .modal-visual .mini-label{position:absolute;font-family:var(--display);font-size:12px;letter-spacing:.3em;color:var(--gold-2);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:8px 0;width:60%;text-align:center;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .modal-body{padding:36px;overflow-y:auto}
+  .modal-body .cat{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .modal-body h2{font-size:36px;line-height:1;margin-bottom:8px}
+  .modal-body .subtitle{font-family:var(--serif);font-style:italic;color:var(--ink-dim);margin-bottom:20px}
+  .modal-body .desc{color:var(--ink-dim);font-size:14px;margin-bottom:24px}
+  .attr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+  .attr{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2)}
+  .attr span{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:4px}
+  .attr b{font-family:var(--serif);font-size:16px;color:var(--gold-2);font-weight:500}
+  .modal-body .price{font-size:34px;margin:16px 0 20px}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .modal-body .btn.primary{flex:1;justify-content:center;min-width:150px}
+  .close-modal{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid var(--line);display:grid;place-items:center}
+  .close-modal:hover{border-color:var(--gold);color:var(--gold)}
 
-/* scroll reveal */
-.reveal{
-  opacity:0;
-  transform:translateY(36px);
-  transition:opacity .9s var(--ease), transform .9s var(--ease);
-}
-.reveal.is-visible{opacity:1; transform:translateY(0);}
+  /* Auth */
+  .auth-body{padding:0 !important}
+  .auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+  .auth-tabs button{padding:18px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-dim);border-bottom:2px solid transparent;transition:.25s}
+  .auth-tabs button.on{color:var(--gold);border-color:var(--gold)}
+  .auth-form{padding:32px 30px}
+  .auth-form label{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px}
+  .auth-form input{width:100%;padding:14px 18px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;margin-bottom:16px;outline:none;transition:.25s}
+  .auth-form input:focus{border-color:var(--gold)}
+  .auth-form .btn{width:100%;justify-content:center;margin-top:6px}
+  .auth-msg{font-size:12px;color:var(--danger);min-height:16px;margin-top:10px;letter-spacing:.1em;text-align:center}
+  .auth-msg.ok{color:var(--gold-2)}
+  .signed{padding:30px;text-align:center}
+  .signed .avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));display:grid;place-items:center;margin:0 auto 16px;color:#111;font-family:var(--serif);font-size:30px;font-weight:600}
+  .signed h4{font-size:22px;margin-bottom:4px}
+  .signed p{font-size:12px;color:var(--ink-dim);letter-spacing:.1em;margin-bottom:20px}
+  .signed .role{display:inline-block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:4px 12px;border-radius:999px;margin-bottom:20px}
 
-/* ============================================================
-   HEADER / NAV
-   ============================================================ */
-.site-header{
-  position:fixed;
-  top:0; left:0; right:0;
-  z-index:1000;
-  padding:22px var(--pad);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  transition:background .4s var(--ease), padding .4s var(--ease), border-color .4s var(--ease);
-  border-bottom:1px solid transparent;
-}
-.site-header.scrolled{
-  background:rgba(10,9,8,0.86);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  padding:14px var(--pad);
-  border-color:var(--line);
-}
-.logo{
-  font-family:var(--font-display);
-  font-size:22px;
-  letter-spacing:0.08em;
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.logo span{color:var(--brass);}
+  /* Toast */
+  .toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+  .toast{padding:14px 22px;border-radius:999px;background:rgba(20,20,26,.95);border:1px solid var(--gold);backdrop-filter:var(--blur);
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);
+    animation:tin .3s ease,tout .3s ease 2.7s forwards;box-shadow:var(--shadow-soft)}
+  @keyframes tin{from{transform:translateY(20px);opacity:0}}
+  @keyframes tout{to{transform:translateY(20px);opacity:0}}
 
-.nav-desktop{
-  display:flex;
-  align-items:center;
-  gap:38px;
-}
-.nav-desktop a{
-  font-family:var(--font-mono);
-  font-size:12px;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--bone-dim);
-  position:relative;
-  padding-bottom:4px;
-  transition:color .3s;
-}
-.nav-desktop a::after{
-  content:'';
-  position:absolute; left:0; bottom:0;
-  width:0; height:1px;
-  background:var(--brass);
-  transition:width .35s var(--ease);
-}
-.nav-desktop a:hover, .nav-desktop a:focus-visible{color:var(--bone);}
-.nav-desktop a:hover::after, .nav-desktop a:focus-visible::after{width:100%;}
+  /* Loader */
+  .loader{position:fixed;inset:0;background:#07070a;z-index:500;display:grid;place-items:center;transition:.6s;pointer-events:none}
+  .loader.off{opacity:0;pointer-events:none}
+  .loader .brand{font-size:32px;letter-spacing:.4em;position:relative;overflow:hidden}
+  .loader .brand::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:load 1.5s ease forwards}
+  @keyframes load{to{transform:scaleX(1)}}
 
-.nav-cta{display:flex; align-items:center; gap:20px;}
-.nav-cta .btn{padding:11px 22px; font-size:11px;}
+  /* Reveal */
+  .rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
 
-.menu-toggle{
-  display:none;
-  flex-direction:column;
-  gap:5px;
-  z-index:1001;
-  width:30px;
-}
-.menu-toggle span{
-  width:100%; height:2px; background:var(--bone);
-  transition:transform .35s var(--ease), opacity .35s var(--ease);
-}
-.menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.menu-toggle.open span:nth-child(2){opacity:0;}
-.menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  /* Admin */
+  .admin-body{padding:24px 30px}
+  .admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+  .admin-stat{padding:16px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.3)}
+  .admin-stat span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);display:block}
+  .admin-stat b{font-family:var(--serif);font-size:26px;color:var(--gold-2);font-weight:500}
+  .admin-body h4{font-size:16px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px;font-family:var(--sans);font-weight:500}
+  .admin-form{display:grid;gap:10px}
+  .admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:11px 14px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:13px;outline:none}
+  .admin-form input:focus,.admin-form textarea:focus{border-color:var(--gold)}
+  .admin-form .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .admin-list{display:grid;gap:8px;max-height:250px;overflow-y:auto;margin-top:6px}
+  .admin-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+  .admin-item .del{color:var(--danger);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 
-.nav-mobile{
-  position:fixed;
-  inset:0;
-  background:var(--black);
-  z-index:999;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:28px;
-  transform:translateY(-100%);
-  transition:transform .5s var(--ease);
-}
-.nav-mobile.open{transform:translateY(0);}
-.nav-mobile a{
-  font-family:var(--font-display);
-  font-size:34px;
-  text-transform:uppercase;
-  color:var(--bone);
-  letter-spacing:0.04em;
-}
-.nav-mobile a:hover{color:var(--brass);}
-
-@media (max-width:880px){
-  .nav-desktop, .nav-cta .btn-outline-desktop{display:none;}
-  .menu-toggle{display:flex;}
-}
-
-/* ============================================================
-   HERO
-   ============================================================ */
-.hero{
-  position:relative;
-  min-height:100vh;
-  display:flex;
-  align-items:flex-end;
-  overflow:hidden;
-  background:var(--black);
-}
-.hero-media{
-  position:absolute; inset:0;
-  z-index:0;
-}
-.hero-media img, .hero-media video{
-  width:100%; height:100%; object-fit:cover;
-  object-position:center 20%;
-  filter:saturate(0.85) contrast(1.05);
-}
-.hero-media::after{
-  content:'';
-  position:absolute; inset:0;
-  background:
-    linear-gradient(180deg, rgba(10,9,8,0.35) 0%, rgba(10,9,8,0.35) 30%, rgba(10,9,8,0.92) 88%, var(--black) 100%),
-    linear-gradient(90deg, rgba(10,9,8,0.55) 0%, transparent 40%, transparent 60%, rgba(10,9,8,0.55) 100%);
-}
-.hero-noise{
-  position:absolute; inset:0;
-  z-index:1;
-  opacity:0.05;
-  pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.hero-content{
-  position:relative; z-index:2;
-  width:100%;
-  padding:0 var(--pad) clamp(60px,9vw,110px);
-}
-.hero-inner{
-  max-width:var(--maxw);
-  margin:0 auto;
-}
-.hero-eyebrow{
-  font-family:var(--font-mono);
-  font-size:13px;
-  letter-spacing:0.25em;
-  text-transform:uppercase;
-  color:var(--brass-bright);
-  margin-bottom:22px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  opacity:0;
-  animation:fadeUp .9s var(--ease) 0.3s forwards;
-}
-.hero-eyebrow .dot{
-  width:8px; height:8px; border-radius:50%;
-  background:var(--ember);
-  box-shadow:0 0 12px var(--ember);
-  animation:pulse 2s infinite;
-}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
-
-.hero-title{
-  font-size:clamp(58px, 13vw, 168px);
-  color:var(--bone);
-  line-height:0.88;
-  opacity:0;
-  animation:fadeUp 1s var(--ease) 0.45s forwards;
-}
-.hero-title .line2{
-  color:transparent;
-  -webkit-text-stroke:1px var(--brass);
-  display:block;
-}
-.hero-tagline{
-  margin-top:28px;
-  max-width:560px;
-  font-size:clamp(16px,1.8vw,19px);
-  color:var(--bone-dim);
-  font-weight:300;
-  opacity:0;
-  animation:fadeUp 1s var(--ease) 0.65s forwards;
-}
-.hero-actions{
-  margin-top:42px;
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-  opacity:0;
-  animation:fadeUp 1s var(--ease) 0.85s forwards;
-}
-@keyframes fadeUp{
-  from{opacity:0; transform:translateY(24px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-.hero-stats{
-  margin-top:64px;
-  display:flex;
-  gap:clamp(28px,6vw,72px);
-  flex-wrap:wrap;
-  border-top:1px solid var(--line);
-  padding-top:28px;
-  opacity:0;
-  animation:fadeUp 1s var(--ease) 1.05s forwards;
-}
-.hero-stat-num{
-  font-family:var(--font-display);
-  font-size:clamp(28px,4vw,42px);
-  color:var(--bone);
-}
-.hero-stat-label{
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--bone-dim);
-  margin-top:4px;
-}
-
-.scroll-cue{
-  position:absolute;
-  right:var(--pad);
-  bottom:36px;
-  z-index:2;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-  color:var(--bone-dim);
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.15em;
-  text-transform:uppercase;
-}
-.scroll-cue .line{
-  width:1px; height:50px;
-  background:linear-gradient(180deg, var(--brass), transparent);
-  animation:scrollline 2s ease-in-out infinite;
-}
-@keyframes scrollline{
-  0%{transform:scaleY(0); transform-origin:top;}
-  50%{transform:scaleY(1); transform-origin:top;}
-  50.01%{transform-origin:bottom;}
-  100%{transform:scaleY(0); transform-origin:bottom;}
-}
-@media (max-width:600px){.scroll-cue{display:none;}}
-
-/* ============================================================
-   ABOUT
-   ============================================================ */
-.about-grid{
-  display:grid;
-  grid-template-columns:0.85fr 1.15fr;
-  gap:clamp(40px,6vw,90px);
-  align-items:start;
-}
-.about-media{position:relative;}
-.about-img-frame{
-  position:relative;
-  border:1px solid var(--line);
-  padding:14px;
-  background:var(--panel);
-}
-.about-img-frame img{
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  filter:saturate(0.8) contrast(1.05);
-}
-.about-img-tag{
-  position:absolute;
-  bottom:-22px; left:14px; right:14px;
-  background:var(--black);
-  border:1px solid var(--line);
-  padding:14px 18px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.1em;
-  color:var(--bone-dim);
-}
-
-.about-copy{padding-top:6px;}
-.about-lede{
-  font-size:clamp(17px,2vw,20px);
-  color:var(--bone);
-  font-weight:300;
-  margin-bottom:26px;
-  margin-top:8px;
-}
-.about-bio-text{
-  color:var(--bone-dim);
-  font-size:15px;
-  max-width:560px;
-}
-.about-bio-text p{margin-bottom:16px;}
-.about-bio-text strong{color:var(--brass-bright); font-weight:600;}
-
-.achievements{
-  margin-top:48px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:28px 32px;
-  border-top:1px solid var(--line);
-  padding-top:36px;
-}
-.achievement-item{display:flex; gap:16px; align-items:flex-start;}
-.achievement-num{
-  font-family:var(--font-display);
-  font-size:30px;
-  color:var(--brass);
-  line-height:1;
-  min-width:42px;
-}
-.achievement-title{font-weight:600; font-size:14.5px; color:var(--bone);}
-.achievement-sub{font-size:12.5px; color:var(--bone-dim); margin-top:3px; line-height:1.4;}
-
-@media (max-width:880px){
-  .about-grid{grid-template-columns:1fr; gap:64px;}
-  .achievements{grid-template-columns:1fr;}
-  .about-img-tag{position:static; margin-top:22px;}
-}
-
-/* timeline */
-.timeline{margin-top:clamp(70px,10vw,120px);}
-.timeline-track{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:18px;
-  position:relative;
-  padding-top:30px;
-}
-.timeline-track::before{
-  content:'';
-  position:absolute; top:8px; left:0; right:0;
-  height:1px;
-  background:var(--line);
-}
-.timeline-item{position:relative; padding-top:20px;}
-.timeline-item::before{
-  content:'';
-  position:absolute; top:0px; left:0;
-  width:9px; height:9px; border-radius:50%;
-  background:var(--black);
-  border:2px solid var(--brass);
-}
-.timeline-year{
-  font-family:var(--font-mono);
-  font-size:13px;
-  color:var(--brass);
-  margin-bottom:8px;
-}
-.timeline-text{font-size:13.5px; color:var(--bone-dim); line-height:1.5;}
-@media (max-width:980px){
-  .timeline-track{grid-template-columns:1fr 1fr; gap:36px 24px;}
-}
-@media (max-width:560px){
-  .timeline-track{grid-template-columns:1fr;}
-}
-
-/* ============================================================
-   GALLERY
-   ============================================================ */
-.gallery-filters{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:44px;
-}
-.filter-btn{
-  font-family:var(--font-mono);
-  font-size:12px;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  padding:10px 20px;
-  border:1px solid var(--line);
-  color:var(--bone-dim);
-  transition:all .3s var(--ease);
-  border-radius:2px;
-}
-.filter-btn:hover{border-color:var(--brass); color:var(--bone);}
-.filter-btn.active{
-  background:var(--brass);
-  border-color:var(--brass);
-  color:var(--black);
-  font-weight:600;
-}
-
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-}
-.gallery-item{
-  position:relative;
-  overflow:hidden;
-  aspect-ratio:3/4;
-  border:1px solid var(--line);
-  transition:transform .3s;
-}
-.gallery-item:nth-child(4n+1){grid-row:span 2; aspect-ratio:3/5;}
-.gallery-item img{
-  width:100%; height:100%; object-fit:cover;
-  filter:saturate(0.75) contrast(1.05);
-  transition:transform .7s var(--ease), filter .5s;
-}
-.gallery-item:hover img{transform:scale(1.08); filter:saturate(1) contrast(1.1);}
-.gallery-item figcaption{
-  position:absolute; left:0; right:0; bottom:0;
-  padding:18px 16px;
-  background:linear-gradient(180deg, transparent, rgba(10,9,8,0.95));
-  font-size:13px;
-  color:var(--bone);
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  transform:translateY(8px);
-  opacity:0.85;
-  transition:transform .35s var(--ease), opacity .35s;
-}
-.gallery-item:hover figcaption{transform:translateY(0); opacity:1;}
-.gallery-item .tag{
-  font-family:var(--font-mono);
-  font-size:10px;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--brass-bright);
-}
-.gallery-item.hidden{display:none;}
-
-@media (max-width:980px){
-  .gallery-grid{grid-template-columns:repeat(2,1fr);}
-  .gallery-item:nth-child(4n+1){grid-row:span 1; aspect-ratio:3/4;}
-}
-@media (max-width:560px){
-  .gallery-grid{grid-template-columns:1fr;}
-}
-
-/* ============================================================
-   MUSIC & PROJECTS
-   ============================================================ */
-.music-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  flex-wrap:wrap;
-  gap:24px;
-  margin-bottom:50px;
-}
-.music-head .section-title{margin-bottom:0;}
-
-.release-list{display:flex; flex-direction:column;}
-.release-row{
-  display:grid;
-  grid-template-columns:80px 1fr auto;
-  gap:28px;
-  align-items:center;
-  padding:26px 0;
-  border-bottom:1px solid var(--line);
-  transition:background .3s;
-}
-.release-row:hover{background:rgba(201,168,118,0.04);}
-.release-art{
-  width:80px; height:80px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  flex-shrink:0;
-}
-.release-art img{width:100%; height:100%; object-fit:cover; filter:saturate(0.7);}
-.release-type{
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--brass);
-  margin-bottom:6px;
-}
-.release-title{
-  font-family:var(--font-display);
-  font-size:clamp(22px,3vw,30px);
-  color:var(--bone);
-  text-transform:uppercase;
-  margin-bottom:8px;
-}
-.release-desc{font-size:13.5px; color:var(--bone-dim); max-width:540px;}
-.release-links{
-  display:flex; flex-direction:column; gap:10px;
-  font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.08em;
-  text-align:right;
-}
-.release-links a{
-  color:var(--bone-dim);
-  border-bottom:1px solid transparent;
-  padding-bottom:2px;
-  transition:color .25s, border-color .25s;
-}
-.release-links a:hover{color:var(--brass); border-color:var(--brass);}
-
-@media (max-width:700px){
-  .release-row{grid-template-columns:60px 1fr; row-gap:14px;}
-  .release-links{grid-column:1/-1; flex-direction:row; text-align:left; gap:24px;}
-  .release-art{width:60px; height:60px;}
-}
-
-.projects-strip{margin-top:90px;}
-.projects-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:1px;
-  background:var(--line);
-  border:1px solid var(--line);
-  margin-top:26px;
-}
-.project-card{
-  background:var(--charcoal);
-  padding:36px 32px;
-}
-.project-card h3{
-  font-family:var(--font-body);
-  text-transform:none;
-  font-size:18px;
-  font-weight:600;
-  color:var(--bone);
-  margin-bottom:12px;
-}
-.project-card p{font-size:13.5px; color:var(--bone-dim); line-height:1.65;}
-
-@media (max-width:880px){
-  .projects-grid{grid-template-columns:1fr;}
-}
-
-/* ============================================================
-   TOUR / TICKET STUBS
-   ============================================================ */
-.tour-list{display:flex; flex-direction:column; gap:14px;}
-.tour-stub{
-  display:grid;
-  grid-template-columns:100px 1fr auto auto;
-  align-items:center;
-  gap:28px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:22px 26px;
-  position:relative;
-  transition:border-color .3s, transform .3s;
-}
-.tour-stub:hover{border-color:var(--brass); transform:translateX(4px);}
-.tour-stub::before{
-  content:'';
-  position:absolute;
-  left:118px; top:0; bottom:0;
-  width:0;
-  border-left:1px dashed var(--line);
-}
-.stub-date{
-  display:flex; flex-direction:column; align-items:flex-start;
-  border-right:1px dashed var(--line);
-  padding-right:24px;
-}
-.stub-day{font-family:var(--font-display); font-size:36px; color:var(--brass-bright); line-height:1;}
-.stub-month{font-family:var(--font-mono); font-size:12px; letter-spacing:0.1em; color:var(--bone); margin-top:2px;}
-.stub-year{font-family:var(--font-mono); font-size:11px; color:var(--bone-dim);}
-.stub-tour{font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; color:var(--brass); margin-bottom:6px;}
-.stub-venue{font-size:16px; color:var(--bone); font-weight:500;}
-.stub-status{
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  padding:7px 14px;
-  border-radius:20px;
-  white-space:nowrap;
-}
-.status-onsale{background:rgba(76,201,118,0.12); color:#7ad99a;}
-.status-soon{background:rgba(201,168,118,0.14); color:var(--brass-bright);}
-.status-private{background:rgba(168,161,147,0.12); color:var(--bone-dim);}
-.status-soldout{background:rgba(255,77,46,0.12); color:#ff8a6e;}
-.stub-cta{
-  font-family:var(--font-mono);
-  font-size:12px;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  color:var(--bone);
-  border-bottom:1px solid var(--brass);
-  padding-bottom:3px;
-  white-space:nowrap;
-  transition:color .25s;
-}
-.stub-cta:hover{color:var(--brass-bright);}
-
-.tour-foot{
-  margin-top:50px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:24px;
-  padding-top:40px;
-  border-top:1px solid var(--line);
-}
-.tour-foot p{max-width:520px; color:var(--bone-dim); font-size:14.5px;}
-
-@media (max-width:880px){
-  .tour-stub{grid-template-columns:1fr; gap:14px; text-align:left;}
-  .stub-date{flex-direction:row; align-items:baseline; gap:10px; border-right:none; border-bottom:1px dashed var(--line); padding-right:0; padding-bottom:14px; width:100%;}
-  .tour-stub::before{display:none;}
-  .stub-status, .stub-cta{justify-self:start;}
-}
-
-/* ============================================================
-   FORMS — PARTNERSHIP & BOOKING
-   ============================================================ */
-.forms-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:32px;
-}
-.form-card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:clamp(28px,4vw,44px);
-}
-.form-card h3{
-  font-family:var(--font-body);
-  text-transform:none;
-  font-size:22px;
-  font-weight:700;
-  color:var(--bone);
-  margin-bottom:8px;
-}
-.form-sub{font-size:13.5px; color:var(--bone-dim); margin-bottom:30px;}
-
-.field{margin-bottom:20px; display:flex; flex-direction:column;}
-.field-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
-.field-row .field{margin-bottom:0;}
-.field-row{margin-bottom:20px;}
-
-label{
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  color:var(--bone-dim);
-  margin-bottom:9px;
-}
-label span{color:var(--ember);}
-
-input, textarea, select{
-  background:var(--charcoal);
-  border:1px solid var(--line);
-  color:var(--bone);
-  padding:13px 14px;
-  font-family:var(--font-body);
-  font-size:14.5px;
-  border-radius:2px;
-  transition:border-color .25s;
-  width:100%;
-}
-textarea{resize:vertical; min-height:90px;}
-input:focus, textarea:focus, select:focus{border-color:var(--brass);}
-input.invalid, textarea.invalid, select.invalid{border-color:var(--ember);}
-select{
-  appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a876' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;
-  background-position:right 14px center;
-}
-
-.field-error{
-  font-size:12px;
-  color:#ff8a6e;
-  margin-top:6px;
-  min-height:14px;
-  display:block;
-}
-
-.form-submit{width:100%; justify-content:center; margin-top:8px;}
-.form-status{
-  margin-top:14px;
-  font-size:13px;
-  text-align:center;
-  min-height:18px;
-  color:#7ad99a;
-}
-.form-status.error{color:#ff8a6e;}
-
-@media (max-width:880px){
-  .forms-grid{grid-template-columns:1fr;}
-  .field-row{grid-template-columns:1fr; gap:20px;}
-}
-
-/* ============================================================
-   PRESS KIT
-   ============================================================ */
-.presskit-grid{
-  display:grid;
-  grid-template-columns:0.8fr 1.2fr;
-  gap:50px;
-  align-items:start;
-}
-.presskit-files{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line);}
-.file-row{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  background:var(--charcoal);
-  padding:20px 22px;
-  transition:background .25s;
-}
-.file-row:hover{background:var(--panel-light);}
-.file-icon{
-  font-family:var(--font-mono);
-  font-size:11px;
-  font-weight:700;
-  color:var(--brass);
-  border:1px solid var(--brass);
-  padding:6px 9px;
-  border-radius:3px;
-  letter-spacing:0.05em;
-}
-.file-info{display:flex; flex-direction:column; gap:3px; flex:1;}
-.file-name{font-size:14.5px; color:var(--bone); font-weight:500;}
-.file-meta{font-size:12px; color:var(--bone-dim); font-family:var(--font-mono);}
-.file-action{
-  font-family:var(--font-mono);
-  font-size:12px;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-  color:var(--brass);
-  flex-shrink:0;
-}
-@media (max-width:880px){
-  .presskit-grid{grid-template-columns:1fr; gap:30px;}
-}
-
-/* ============================================================
-   NEWS
-   ============================================================ */
-.news-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:30px;
-}
-.news-img{
-  aspect-ratio:16/10;
-  overflow:hidden;
-  margin-bottom:20px;
-  border:1px solid var(--line);
-}
-.news-img img{width:100%; height:100%; object-fit:cover; filter:saturate(0.75); transition:transform .6s var(--ease);}
-.news-card:hover .news-img img{transform:scale(1.06);}
-.news-date{font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; color:var(--brass); margin-bottom:10px;}
-.news-card h3{
-  font-family:var(--font-body);
-  text-transform:none;
-  font-size:18px;
-  font-weight:700;
-  line-height:1.3;
-  color:var(--bone);
-  margin-bottom:10px;
-}
-.news-card p{font-size:13.5px; color:var(--bone-dim); margin-bottom:16px;}
-.news-link{
-  font-family:var(--font-mono);
-  font-size:12px;
-  letter-spacing:0.06em;
-  text-transform:uppercase;
-  color:var(--brass);
-}
-@media (max-width:880px){
-  .news-grid{grid-template-columns:1fr;}
-}
-
-/* ============================================================
-   TESTIMONIALS
-   ============================================================ */
-.testimonial-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:28px;
-}
-.testimonial-card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:34px 30px;
-  position:relative;
-}
-.testimonial-card::before{
-  content:'"';
-  position:absolute;
-  top:14px; left:24px;
-  font-family:var(--font-display);
-  font-size:60px;
-  color:var(--brass);
-  opacity:0.25;
-  line-height:1;
-}
-.testimonial-card p{
-  font-size:15px;
-  color:var(--bone);
-  line-height:1.7;
-  margin-bottom:24px;
-  position:relative;
-  z-index:1;
-  font-style:italic;
-}
-.testimonial-card footer{display:flex; flex-direction:column; gap:3px;}
-.t-name{font-size:13.5px; font-weight:600; color:var(--bone);}
-.t-role{font-size:12px; color:var(--brass);}
-@media (max-width:880px){
-  .testimonial-grid{grid-template-columns:1fr;}
-}
-
-/* ============================================================
-   NEWSLETTER
-   ============================================================ */
-.newsletter-section{
-  background:
-    linear-gradient(180deg, var(--black), var(--charcoal));
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
-.newsletter-wrap{
-  display:grid;
-  grid-template-columns:1.1fr 1fr;
-  gap:50px;
-  align-items:center;
-}
-.newsletter-input-row{display:flex; gap:12px;}
-.newsletter-input-row input{flex:1;}
-.newsletter-input-row .btn{flex-shrink:0;}
-.newsletter-fine{font-size:12px; color:var(--bone-dim); margin-top:14px;}
-@media (max-width:880px){
-  .newsletter-wrap{grid-template-columns:1fr; gap:36px;}
-  .newsletter-input-row{flex-direction:column;}
-}
-
-/* ============================================================
-   CONTACT
-   ============================================================ */
-.contact-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:1px;
-  background:var(--line);
-  border:1px solid var(--line);
-}
-.contact-card{
-  background:var(--panel);
-  padding:34px 26px;
-  transition:background .3s;
-}
-.contact-card:hover{background:var(--panel-light);}
-.contact-label{
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--brass);
-  margin-bottom:14px;
-}
-.contact-value{
-  display:block;
-  font-size:15px;
-  color:var(--bone);
-  font-weight:600;
-  margin-bottom:10px;
-  word-break:break-word;
-  border-bottom:1px solid transparent;
-  transition:border-color .25s, color .25s;
-}
-.contact-value:hover{border-color:var(--brass); color:var(--brass-bright);}
-.contact-note{font-size:12.5px; color:var(--bone-dim);}
-@media (max-width:880px){
-  .contact-grid{grid-template-columns:1fr 1fr;}
-}
-@media (max-width:560px){
-  .contact-grid{grid-template-columns:1fr;}
-}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-.site-footer{
-  background:var(--black);
-  border-top:1px solid var(--line);
-  padding-top:clamp(60px,8vw,90px);
-}
-.footer-top{
-  display:grid;
-  grid-template-columns:1.2fr 2fr;
-  gap:60px;
-  padding-bottom:60px;
-}
-.footer-brand p{
-  color:var(--bone-dim);
-  font-size:13.5px;
-  max-width:340px;
-  margin:18px 0 26px;
-}
-.social-row{display:flex; gap:14px;}
-.social-icon{
-  width:38px; height:38px;
-  border:1px solid var(--line);
-  border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  color:var(--bone-dim);
-  transition:border-color .3s, color .3s, transform .3s;
-}
-.social-icon svg{width:16px; height:16px;}
-.social-icon:hover{border-color:var(--brass); color:var(--brass); transform:translateY(-3px);}
-
-.footer-links{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:30px;
-}
-.footer-col h4{
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color:var(--bone);
-  margin-bottom:18px;
-}
-.footer-col a{
-  display:block;
-  font-size:13.5px;
-  color:var(--bone-dim);
-  margin-bottom:13px;
-  transition:color .25s;
-}
-.footer-col a:hover{color:var(--brass);}
-
-.footer-bottom{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px;
-  padding:26px 0;
-  border-top:1px solid var(--line);
-  font-size:12px;
-  color:var(--bone-dim);
-}
-
-@media (max-width:880px){
-  .footer-top{grid-template-columns:1fr; gap:40px;}
-  .footer-links{grid-template-columns:repeat(3,1fr); gap:20px;}
-}
-@media (max-width:560px){
-  .footer-links{grid-template-columns:1fr 1fr;}
-}
+  /* ---------- Responsive ---------- */
+  @media(max-width:960px){
+    .hero{grid-template-columns:1fr;padding:110px 6vw 60px;text-align:center}
+    .eyebrow::before{display:none}.eyebrow{justify-content:center}
+    .hero-cta,.hero-stats{justify-content:center}
+    .hero p.lead{margin-inline:auto}
+    .hero-visual{height:60vh;min-height:420px;order:-1}
+    .story{grid-template-columns:1fr;gap:40px}
+    .notes{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:40px}
+    .modal-inner{grid-template-columns:1fr;max-height:95vh}
+    .modal-visual{min-height:240px}
+    nav.links{display:none}
+    .hamburger{display:grid}
+    nav.links.mobile-open{display:flex;position:fixed;top:76px;left:0;right:0;flex-direction:column;background:rgba(7,7,10,.98);
+      backdrop-filter:var(--blur);padding:30px;gap:20px;border-bottom:1px solid var(--line);z-index:49}
+  }
+  @media(max-width:600px){
+    header.nav{padding:14px 18px}
+    section{padding:80px 6vw}
+    .brand{font-size:18px}
+    .news{margin:40px 6vw 0;padding:50px 26px}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-stats{gap:24px}
+    .hero-stats b{font-size:24px}
+    .bottle{width:220px;height:340px}
+    .attr-grid{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
-<a href="#main" class="skip-link">Skip to main content</a>
 
-<header class="site-header" id="siteHeader">
-  <a href="#home" class="logo" aria-label="Dan Reynolds home">DAN<span>REYNOLDS</span></a>
+<div class="loader" id="loader"><div class="brand">DESIRED<span style="color:var(--gold)"> · </span>SCENTS</div></div>
+<div class="aura"></div><div class="grain"></div>
 
-  <nav class="nav-desktop" aria-label="Primary navigation">
-    <a href="#about">About</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#music">Music</a>
-    <a href="#tour">Tour</a>
-    <a href="#news">News</a>
-    <a href="#partnerships">Partnerships</a>
-    <a href="#contact">Contact</a>
+<header class="nav" id="nav">
+  <div class="brand">DESIRED<span>·</span>SCENTS</div>
+  <nav class="links" id="navLinks">
+    <a href="#home">Maison</a>
+    <a href="#collection">Collection</a>
+    <a href="#notes">Notes</a>
+    <a href="#story">Atelier</a>
+    <a href="#journal">Journal</a>
   </nav>
-
-  <div class="nav-cta">
-    <a href="#booking" class="btn btn-solid btn-outline-desktop">Booking Inquiry</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile">
-      <span></span><span></span><span></span>
+  <div class="nav-actions">
+    <button class="icon-btn" id="openSearch" title="Search" aria-label="Search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="icon-btn" id="openWish" title="Wishlist" aria-label="Wishlist">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>
+      <span class="badge" id="wishBadge" style="display:none">0</span>
+    </button>
+    <button class="icon-btn" id="openCart" title="Cart" aria-label="Cart">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1.5 11a2 2 0 0 1-2 1.7H9.5A2 2 0 0 1 7.5 18L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+      <span class="badge" id="cartBadge" style="display:none">0</span>
+    </button>
+    <button class="icon-btn" id="openAuth" title="Account" aria-label="Account">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+    </button>
+    <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
 </header>
 
-<nav class="nav-mobile" id="navMobile" aria-label="Mobile navigation">
-  <a href="#about">About</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#music">Music</a>
-  <a href="#tour">Tour</a>
-  <a href="#news">News</a>
-  <a href="#partnerships">Partnerships</a>
-  <a href="#contact">Contact</a>
-  <a href="#booking" class="btn btn-solid" style="margin-top:14px; font-size:14px;">Booking Inquiry</a>
-</nav>
-
-<main id="main">
-
+<!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-media">
-    <img id="heroImg" src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=2000&auto=format&fit=crop" alt="Dramatic concert stage lighting representing a live Dan Reynolds performance">
-  </div>
-  <div class="hero-noise" aria-hidden="true"></div>
-  <div class="hero-content">
-    <div class="hero-inner">
-      <p class="hero-eyebrow"><span class="dot"></span> Official Artist Platform — Worldwide Booking Open</p>
-      <h1 class="hero-title">DAN<br><span class="line2">REYNOLDS</span></h1>
-      <p class="hero-tagline">Frontman of Imagine Dragons. Four-octave voice, arena-scale sound, and a decade of turning vulnerability into anthems heard by hundreds of millions.</p>
-      <div class="hero-actions">
-        <a href="#tour" class="btn btn-solid">View Tour Dates</a>
-        <a href="#booking" class="btn">Booking &amp; Partnerships</a>
-      </div>
-      <div class="hero-stats">
-        <div>
-          <div class="hero-stat-num">60M+</div>
-          <div class="hero-stat-label">Albums &amp; Singles Sold</div>
-        </div>
-        <div>
-          <div class="hero-stat-num">3</div>
-          <div class="hero-stat-label">Grammy Nominations</div>
-        </div>
-        <div>
-          <div class="hero-stat-num">120+</div>
-          <div class="hero-stat-label">Cities Toured</div>
-        </div>
-        <div>
-          <div class="hero-stat-num">8B+</div>
-          <div class="hero-stat-label">Global Streams</div>
-        </div>
-      </div>
+  <div>
+    <div class="eyebrow rv">Maison Fondée · Paris 2019</div>
+    <h1 class="rv">The Art of<em>Being Desired.</em></h1>
+    <p class="lead rv">A cinematic archive of rare accords — composed slowly, worn intimately, remembered forever.</p>
+    <div class="hero-cta rv">
+      <a href="#collection" class="btn primary">Explore Collection
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#story" class="btn ghost">Our Story</a>
+    </div>
+    <div class="hero-stats rv">
+      <div><b>42</b><span>Signature Notes</span></div>
+      <div><b>18</b><span>Master Perfumers</span></div>
+      <div><b>96h</b><span>Aged Maceration</span></div>
     </div>
   </div>
-  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
-</section>
-
-<!-- ============================================================
-     ABOUT
-     ============================================================ -->
-<section class="section about" id="about">
-  <div class="wrap about-grid">
-    <div class="about-media reveal">
-      <div class="about-img-frame">
-        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop" alt="Portrait-style studio photograph representing Dan Reynolds">
-      </div>
-      <div class="about-img-tag">
-        <span class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span>EST. 2008 — LAS VEGAS, NV</span>
-      </div>
-    </div>
-
-    <div class="about-copy">
-      <p class="eyebrow">The Story</p>
-      <h2 class="section-title">A voice built<br>for <em>stadiums</em>,<br>honest in <em>whispers</em>.</h2>
-      <p class="about-lede">Dan Reynolds co-founded Imagine Dragons in Las Vegas in 2008, and within four years had turned a college side-project into one of the best-selling rock acts of the streaming era. His baritone-to-falsetto range and unflinching lyricism about anxiety, faith, and identity have made him as known for vulnerability as for volume.</p>
-
-      <div class="about-bio-text">
-        <p>Beyond the catalogue of generation-defining singles, Reynolds has built a parallel legacy as an advocate — founding the LOVELOUD Festival in support of LGBTQ+ youth and speaking openly about his struggles with depression and ankylosing spondylitis. That same candor now extends into film, with the HBO documentary <strong>Believer</strong> chronicling his journey reconciling faith and identity.</p>
-        <p>Offstage, Reynolds is a father, a founder, and an increasingly active voice in mental-health advocacy and brand collaboration — selective about partners, deliberate about message, and exacting about production value in everything that carries his name.</p>
-      </div>
-
-      <div class="achievements">
-        <div class="achievement-item">
-          <div class="achievement-num">04</div>
-          <div>
-            <div class="achievement-title">Billboard Music Awards</div>
-            <div class="achievement-sub">Top Rock Artist &amp; Top Rock Song, multiple years</div>
-          </div>
-        </div>
-        <div class="achievement-item">
-          <div class="achievement-num">03</div>
-          <div>
-            <div class="achievement-title">Grammy Nominations</div>
-            <div class="achievement-sub">Best Rock Performance &amp; Best Rock Song</div>
-          </div>
-        </div>
-        <div class="achievement-item">
-          <div class="achievement-num">01</div>
-          <div>
-            <div class="achievement-title">Diamond-Certified Single</div>
-            <div class="achievement-sub">"Believer" — 10M+ certified units, RIAA</div>
-          </div>
-        </div>
-        <div class="achievement-item">
-          <div class="achievement-num">∞</div>
-          <div>
-            <div class="achievement-title">LOVELOUD Festival Founder</div>
-            <div class="achievement-sub">Nonprofit supporting LGBTQ+ youth since 2017</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="timeline reveal">
-      <p class="eyebrow">Career Highlights</p>
-      <div class="timeline-track">
-        <div class="timeline-item">
-          <div class="timeline-year">2008</div>
-          <div class="timeline-text">Forms Imagine Dragons in Las Vegas</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2012</div>
-          <div class="timeline-text">"Night Visions" debuts at No. 2 on the Billboard 200</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2017</div>
-          <div class="timeline-text">Launches LOVELOUD Festival in Salt Lake City</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2018</div>
-          <div class="timeline-text">HBO premieres documentary "Believer"</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2022</div>
-          <div class="timeline-text">"Mercury — Acts 1 &amp; 2" reflects on grief and faith</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">2025</div>
-          <div class="timeline-text">Global "Loom" world tour spans five continents</div>
+  <div class="hero-visual rv">
+    <div class="bottle-stage">
+      <div class="orbit"></div>
+      <div class="orbit o2"></div>
+      <div class="petal p1"></div>
+      <div class="petal p2"></div>
+      <div class="petal p3"></div>
+      <div class="bottle">
+        <div class="shine"></div>
+        <div class="label">
+          <div class="n">NOIR</div>
+          <div class="s">Extrait de Parfum · 100ml</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     MEDIA GALLERY
-     ============================================================ -->
-<section class="section section-charcoal" id="gallery">
-  <div class="wrap">
-    <p class="eyebrow">Media Gallery</p>
-    <h2 class="section-title">In <em>frame</em>, on <em>record</em>.</h2>
-    <p class="section-sub">A curated archive of performances, press appearances, and behind-the-scenes moments — updated after every tour leg.</p>
-
-    <div class="gallery-filters" role="tablist" aria-label="Filter gallery by category">
-      <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
-      <button class="filter-btn" role="tab" aria-selected="false" data-filter="performance">Performances</button>
-      <button class="filter-btn" role="tab" aria-selected="false" data-filter="press">Press</button>
-      <button class="filter-btn" role="tab" aria-selected="false" data-filter="interview">Interviews</button>
-      <button class="filter-btn" role="tab" aria-selected="false" data-filter="candid">Candid</button>
-    </div>
-
-    <div class="gallery-grid" id="galleryGrid">
-      <figure class="gallery-item reveal" data-cat="performance">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=900&auto=format&fit=crop" alt="Arena stage lighting during a live rock performance">
-        <figcaption><span class="tag">Performance</span>Loom World Tour — Night One</figcaption>
-      </figure>
-      <figure class="gallery-item reveal" data-cat="press">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1521334884684-d80222895322?q=80&w=900&auto=format&fit=crop" alt="Red carpet press appearance with photographers">
-        <figcaption><span class="tag">Press</span>Awards Season Red Carpet</figcaption>
-      </figure>
-      <figure class="gallery-item reveal" data-cat="interview">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=900&auto=format&fit=crop" alt="Studio interview setup with microphones">
-        <figcaption><span class="tag">Interview</span>Studio Sit-Down, Vol. 12</figcaption>
-      </figure>
-      <figure class="gallery-item reveal" data-cat="performance">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?q=80&w=900&auto=format&fit=crop" alt="Crowd silhouettes at a packed stadium concert">
-        <figcaption><span class="tag">Performance</span>Sold-Out Stadium Finale</figcaption>
-      </figure>
-      <figure class="gallery-item reveal" data-cat="candid">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1525362081669-2b476bb628c3?q=80&w=900&auto=format&fit=crop" alt="Candid backstage moment before a show">
-        <figcaption><span class="tag">Candid</span>Backstage, Before Doors</figcaption>
-      </figure>
-      <figure class="gallery-item reveal" data-cat="performance">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=900&auto=format&fit=crop" alt="Guitarist silhouette against bright stage lights">
-        <figcaption><span class="tag">Performance</span>Acoustic Set — London</figcaption>
-      </figure>
-      <figure class="gallery-item reveal" data-cat="press">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?q=80&w=900&auto=format&fit=crop" alt="Magazine cover style portrait photography">
-        <figcaption><span class="tag">Press</span>Magazine Cover Feature</figcaption>
-      </figure>
-      <figure class="gallery-item reveal" data-cat="interview">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=900&auto=format&fit=crop" alt="Podcast-style long-form interview recording">
-        <figcaption><span class="tag">Interview</span>Long-Form Podcast Feature</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     MUSIC & PROJECTS
-     ============================================================ -->
-<section class="section" id="music">
-  <div class="wrap">
-    <div class="music-head">
-      <div>
-        <p class="eyebrow">Discography</p>
-        <h2 class="section-title">Music &amp; <em>Projects</em></h2>
-      </div>
-      <a href="#" class="btn">Full Discography</a>
-    </div>
-
-    <div class="release-list">
-      <div class="release-row reveal">
-        <div class="release-art">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1614149162883-504ce4d13909?q=80&w=400&auto=format&fit=crop" alt="Album artwork style abstract texture for Loom">
-        </div>
-        <div class="release-info">
-          <div class="release-type">Studio Album · 2025</div>
-          <div class="release-title">Loom</div>
-          <div class="release-desc">A reflective, electronics-forward record exploring grief, fatherhood, and renewal — Reynolds' most personal work to date.</div>
-        </div>
-        <div class="release-links">
-          <a href="#" aria-label="Listen to Loom on streaming platforms">Listen</a>
-          <a href="#" aria-label="Watch the Loom music video">Watch</a>
-        </div>
-      </div>
-
-      <div class="release-row reveal">
-        <div class="release-art">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=400&auto=format&fit=crop" alt="Album artwork style portrait for Mercury Acts 1 and 2">
-        </div>
-        <div class="release-info">
-          <div class="release-type">Double Album · 2021–2022</div>
-          <div class="release-title">Mercury — Acts 1 &amp; 2</div>
-          <div class="release-desc">A two-part meditation on loss and faith, written in the wake of personal tragedy, balancing arena rock with stripped-down confession.</div>
-        </div>
-        <div class="release-links">
-          <a href="#">Listen</a>
-          <a href="#">Watch</a>
-        </div>
-      </div>
-
-      <div class="release-row reveal">
-        <div class="release-art">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop" alt="Album artwork style abstract texture for Origins">
-        </div>
-        <div class="release-info">
-          <div class="release-type">Studio Album · 2018</div>
-          <div class="release-title">Origins</div>
-          <div class="release-desc">A return to the band's anthemic roots, blending arena-rock hooks with newfound lyrical vulnerability.</div>
-        </div>
-        <div class="release-links">
-          <a href="#">Listen</a>
-          <a href="#">Watch</a>
-        </div>
-      </div>
-
-      <div class="release-row reveal">
-        <div class="release-art">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?q=80&w=400&auto=format&fit=crop" alt="Album artwork style abstract texture for Believer single">
-        </div>
-        <div class="release-info">
-          <div class="release-type">Diamond Single · 2017</div>
-          <div class="release-title">Believer</div>
-          <div class="release-desc">RIAA Diamond-certified anthem of resilience — one of the defining rock singles of the streaming era.</div>
-        </div>
-        <div class="release-links">
-          <a href="#">Listen</a>
-          <a href="#">Watch</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="projects-strip reveal">
-      <p class="eyebrow">Beyond Music</p>
-      <div class="projects-grid">
-        <div class="project-card">
-          <h3>LOVELOUD Festival</h3>
-          <p>Founder &amp; organizer of an annual music festival supporting LGBTQ+ youth, raising awareness and funds since 2017.</p>
-        </div>
-        <div class="project-card">
-          <h3>Believer (HBO)</h3>
-          <p>Executive producer and subject of the acclaimed documentary chronicling faith, identity, and advocacy.</p>
-        </div>
-        <div class="project-card">
-          <h3>Mental Health Advocacy</h3>
-          <p>Ongoing partnerships with mental-health organizations, speaking candidly on depression and chronic illness.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     TOUR / EVENT MANAGEMENT
-     ============================================================ -->
-<section class="section section-charcoal" id="tour">
-  <div class="wrap">
-    <div class="music-head">
-      <div>
-        <p class="eyebrow">Tour &amp; Appearances</p>
-        <h2 class="section-title">On the <em>road</em>, on the <em>schedule</em>.</h2>
-      </div>
-      <a href="#booking" class="btn">Request Private Event</a>
-    </div>
-
-    <div class="tour-list">
-
-      <div class="tour-stub reveal">
-        <div class="stub-date">
-          <span class="stub-day">14</span>
-          <span class="stub-month">JUL</span>
-          <span class="stub-year">2026</span>
-        </div>
-        <div class="stub-main">
-          <div class="stub-tour">LOOM WORLD TOUR</div>
-          <div class="stub-venue">SoFi Stadium — Inglewood, CA</div>
-        </div>
-        <div class="stub-status status-onsale">On Sale</div>
-        <a href="#" class="stub-cta">Tickets</a>
-      </div>
-
-      <div class="tour-stub reveal">
-        <div class="stub-date">
-          <span class="stub-day">22</span>
-          <span class="stub-month">JUL</span>
-          <span class="stub-year">2026</span>
-        </div>
-        <div class="stub-main">
-          <div class="stub-tour">LOOM WORLD TOUR</div>
-          <div class="stub-venue">Wembley Stadium — London, UK</div>
-        </div>
-        <div class="stub-status status-onsale">On Sale</div>
-        <a href="#" class="stub-cta">Tickets</a>
-      </div>
-
-      <div class="tour-stub reveal">
-        <div class="stub-date">
-          <span class="stub-day">03</span>
-          <span class="stub-month">AUG</span>
-          <span class="stub-year">2026</span>
-        </div>
-        <div class="stub-main">
-          <div class="stub-tour">LOOM WORLD TOUR</div>
-          <div class="stub-venue">Tokyo Dome — Tokyo, Japan</div>
-        </div>
-        <div class="stub-status status-soon">Presale</div>
-        <a href="#" class="stub-cta">Notify Me</a>
-      </div>
-
-      <div class="tour-stub reveal">
-        <div class="stub-date">
-          <span class="stub-day">19</span>
-          <span class="stub-month">AUG</span>
-          <span class="stub-year">2026</span>
-        </div>
-        <div class="stub-main">
-          <div class="stub-tour">PRIVATE BOOKING</div>
-          <div class="stub-venue">Corporate Gala — Available for Inquiry</div>
-        </div>
-        <div class="stub-status status-private">Private</div>
-        <a href="#booking" class="stub-cta">Inquire</a>
-      </div>
-
-      <div class="tour-stub reveal">
-        <div class="stub-date">
-          <span class="stub-day">02</span>
-          <span class="stub-month">SEP</span>
-          <span class="stub-year">2026</span>
-        </div>
-        <div class="stub-main">
-          <div class="stub-tour">LOOM WORLD TOUR</div>
-          <div class="stub-venue">Mercedes-Benz Arena — Berlin, Germany</div>
-        </div>
-        <div class="stub-status status-soldout">Sold Out</div>
-        <a href="#" class="stub-cta">Waitlist</a>
-      </div>
-
-    </div>
-
-    <div class="tour-foot reveal">
-      <p>Planning a private event, festival slot, or corporate appearance? Our event management team coordinates logistics, riders, and availability directly.</p>
-      <a href="#booking" class="btn btn-solid">Start an Event Request</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     BRAND PARTNERSHIP & BOOKING
-     ============================================================ -->
-<section class="section" id="partnerships">
-  <div class="wrap">
-    <p class="eyebrow">Work Together</p>
-    <h2 class="section-title">Partnerships &amp; <em>Booking</em></h2>
-    <p class="section-sub">Two dedicated channels — brand collaboration and live appearance booking — routed directly to management for review within 3–5 business days.</p>
-
-    <div class="forms-grid" id="booking">
-      <form class="form-card reveal" id="partnershipForm" novalidate aria-labelledby="partnershipHeading">
-        <h3 id="partnershipHeading">Brand Partnership Inquiry</h3>
-        <p class="form-sub">For brand collaborations, endorsements, and campaign partnerships.</p>
-
-        <div class="field">
-          <label for="pCompany">Company / Brand <span aria-hidden="true">*</span></label>
-          <input type="text" id="pCompany" name="company" required autocomplete="organization">
-          <span class="field-error" role="alert"></span>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="pName">Contact Name <span aria-hidden="true">*</span></label>
-            <input type="text" id="pName" name="name" required autocomplete="name">
-            <span class="field-error" role="alert"></span>
-          </div>
-          <div class="field">
-            <label for="pEmail">Email <span aria-hidden="true">*</span></label>
-            <input type="email" id="pEmail" name="email" required autocomplete="email">
-            <span class="field-error" role="alert"></span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="pBudget">Estimated Budget Range</label>
-          <select id="pBudget" name="budget">
-            <option value="">Select a range</option>
-            <option value="<25k">Under $25,000</option>
-            <option value="25-100k">$25,000 – $100,000</option>
-            <option value="100-500k">$100,000 – $500,000</option>
-            <option value="500k+">$500,000+</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="pDetails">Campaign Details <span aria-hidden="true">*</span></label>
-          <textarea id="pDetails" name="details" rows="4" required minlength="20" placeholder="Tell us about the brand, campaign goals, and timeline..."></textarea>
-          <span class="field-error" role="alert"></span>
-        </div>
-        <button type="submit" class="btn btn-solid form-submit">Submit Partnership Inquiry</button>
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
-
-      <form class="form-card reveal" id="bookingForm" novalidate aria-labelledby="bookingHeading">
-        <h3 id="bookingHeading">Event Booking Request</h3>
-        <p class="form-sub">For private events, corporate functions, festivals, and appearances.</p>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="bName">Requestor Name <span aria-hidden="true">*</span></label>
-            <input type="text" id="bName" name="name" required autocomplete="name">
-            <span class="field-error" role="alert"></span>
-          </div>
-          <div class="field">
-            <label for="bEmail">Email <span aria-hidden="true">*</span></label>
-            <input type="email" id="bEmail" name="email" required autocomplete="email">
-            <span class="field-error" role="alert"></span>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="bEventType">Event Type <span aria-hidden="true">*</span></label>
-            <select id="bEventType" name="eventType" required>
-              <option value="">Select type</option>
-              <option value="private">Private Event</option>
-              <option value="corporate">Corporate Function</option>
-              <option value="festival">Festival</option>
-              <option value="charity">Charity / Benefit</option>
-              <option value="other">Other</option>
-            </select>
-            <span class="field-error" role="alert"></span>
-          </div>
-          <div class="field">
-            <label for="bDate">Preferred Date <span aria-hidden="true">*</span></label>
-            <input type="date" id="bDate" name="date" required>
-            <span class="field-error" role="alert"></span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="bLocation">City &amp; Venue</label>
-          <input type="text" id="bLocation" name="location" placeholder="e.g. Las Vegas, NV — venue TBD">
-        </div>
-        <div class="field">
-          <label for="bDetails">Event Details <span aria-hidden="true">*</span></label>
-          <textarea id="bDetails" name="details" rows="4" required minlength="20" placeholder="Expected attendance, format, and any special requirements..."></textarea>
-          <span class="field-error" role="alert"></span>
-        </div>
-        <button type="submit" class="btn btn-solid form-submit">Submit Booking Request</button>
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     PRESS & MEDIA KIT
-     ============================================================ -->
-<section class="section section-charcoal" id="press">
-  <div class="wrap presskit-grid">
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="section-head rv">
     <div>
-      <p class="eyebrow">Resources</p>
-      <h2 class="section-title">Press &amp; <em>Media Kit</em></h2>
-      <p class="section-sub" style="margin-bottom:36px;">High-resolution photography, official biography, logos, and approved quotes — packaged for editorial and broadcast use.</p>
+      <h2>The <em>Collection.</em></h2>
     </div>
-    <div class="presskit-files">
-      <a href="#" class="file-row reveal">
-        <span class="file-icon" aria-hidden="true">PDF</span>
-        <span class="file-info">
-          <span class="file-name">Official Biography &amp; Fact Sheet</span>
-          <span class="file-meta">PDF — 240 KB</span>
-        </span>
-        <span class="file-action">Download</span>
-      </a>
-      <a href="#" class="file-row reveal">
-        <span class="file-icon" aria-hidden="true">ZIP</span>
-        <span class="file-info">
-          <span class="file-name">High-Resolution Press Photography</span>
-          <span class="file-meta">ZIP — 84 MB</span>
-        </span>
-        <span class="file-action">Download</span>
-      </a>
-      <a href="#" class="file-row reveal">
-        <span class="file-icon" aria-hidden="true">ZIP</span>
-        <span class="file-info">
-          <span class="file-name">Logo Pack &amp; Brand Assets</span>
-          <span class="file-meta">ZIP — 6 MB</span>
-        </span>
-        <span class="file-action">Download</span>
-      </a>
-      <a href="#" class="file-row reveal">
-        <span class="file-icon" aria-hidden="true">PDF</span>
-        <span class="file-info">
-          <span class="file-name">Technical &amp; Hospitality Rider</span>
-          <span class="file-meta">PDF — 1.1 MB</span>
-        </span>
-        <span class="file-action">Download</span>
-      </a>
+    <p>Twelve compositions, each a single obsession. Every bottle is a diary entry.</p>
+  </div>
+  <div class="filters rv" id="filters">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="Woody">Woody</button>
+    <button class="chip" data-filter="Floral">Floral</button>
+    <button class="chip" data-filter="Oriental">Oriental</button>
+    <button class="chip" data-filter="Fresh">Fresh</button>
+    <button class="chip" data-filter="Gourmand">Gourmand</button>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="section-head rv">
+    <div><h2>The Fragrance <em>Pyramid.</em></h2></div>
+    <p>A scent unfolds in three acts. Learn to read yours.</p>
+  </div>
+  <div class="notes">
+    <div class="note-card rv">
+      <div class="ico">I</div>
+      <h4>Top Notes</h4>
+      <p>The opening whisper — bright, volatile, first impression.</p>
+      <ul><li>Bergamot</li><li>Pink Pepper</li><li>Yuzu</li><li>Cardamom</li></ul>
+    </div>
+    <div class="note-card rv">
+      <div class="ico">II</div>
+      <h4>Heart Notes</h4>
+      <p>The soul of the composition — floral, spicy, unmistakable.</p>
+      <ul><li>Damask Rose</li><li>Iris Pallida</li><li>Saffron</li><li>Jasmine Sambac</li></ul>
+    </div>
+    <div class="note-card rv">
+      <div class="ico">III</div>
+      <h4>Base Notes</h4>
+      <p>The memory that lingers — resinous, warm, deeply personal.</p>
+      <ul><li>Oud Assam</li><li>Ambergris</li><li>Sandalwood</li><li>Vanilla Absolute</li></ul>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     NEWS & UPDATES
-     ============================================================ -->
-<section class="section" id="news">
-  <div class="wrap">
-    <div class="music-head">
-      <div>
-        <p class="eyebrow">Latest</p>
-        <h2 class="section-title">News &amp; <em>Updates</em></h2>
-      </div>
-      <a href="#" class="btn">All News</a>
+<!-- STORY -->
+<section id="story">
+  <div class="story">
+    <div class="story-visual rv">
+      <div class="glow"></div>
+      <div class="num">01</div>
+      <div class="cap">"Perfume is the invisible garment."<br><small style="color:var(--gold-2);font-style:normal;letter-spacing:.15em;font-size:11px;text-transform:uppercase">— Maison Journal</small></div>
     </div>
-
-    <div class="news-grid">
-      <article class="news-card reveal">
-        <div class="news-img">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=700&auto=format&fit=crop" alt="Concert crowd at dusk representing tour announcement news">
-        </div>
-        <div class="news-date">JUNE 12, 2026</div>
-        <h3>Loom World Tour Adds Fourteen New Dates Across Asia</h3>
-        <p>Following overwhelming demand, the Loom World Tour expands into Seoul, Tokyo, and Singapore this fall.</p>
-        <a href="#" class="news-link">Read More →</a>
-      </article>
-      <article class="news-card reveal">
-        <div class="news-img">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=700&auto=format&fit=crop" alt="Festival crowd at golden hour representing LOVELOUD announcement">
-        </div>
-        <div class="news-date">MAY 28, 2026</div>
-        <h3>LOVELOUD Festival Announces 2026 Lineup &amp; New Host City</h3>
-        <p>The annual benefit concert returns with an expanded lineup and its first-ever appearance in Phoenix.</p>
-        <a href="#" class="news-link">Read More →</a>
-      </article>
-      <article class="news-card reveal">
-        <div class="news-img">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=700&auto=format&fit=crop" alt="Studio recording session representing new single news">
-        </div>
-        <div class="news-date">MAY 9, 2026</div>
-        <h3>New Single Teased Ahead of Summer Stadium Run</h3>
-        <p>A short studio clip shared on social channels hints at a new release timed to the tour's North American leg.</p>
-        <a href="#" class="news-link">Read More →</a>
-      </article>
+    <div class="rv">
+      <div class="eyebrow">The Atelier</div>
+      <h2>Slow perfumery, <em>uncompromised.</em></h2>
+      <p>Every Desired Scents composition begins in a sunlit atelier in Grasse. We source raw materials from a network of eleven farms — jasmine at dawn from Payyanur, oud aged nine years in Assam, ambergris drifted from the Tasman.</p>
+      <p>Nothing is rushed. Each formula matures for at least ninety-six hours before it's tasted, adjusted, and tasted again — sometimes for years.</p>
+      <a class="btn ghost" href="#collection">Discover the Craft</a>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     TESTIMONIALS
-     ============================================================ -->
-<section class="section section-charcoal" id="testimonials">
-  <div class="wrap">
-    <p class="eyebrow">Trusted By</p>
-    <h2 class="section-title">What <em>partners</em> say.</h2>
-
-    <div class="testimonial-grid">
-      <blockquote class="testimonial-card reveal">
-        <p>Dan's team made a notoriously complex stadium logistics process feel effortless. Every rider detail was handled before we even had to ask.</p>
-        <footer>
-          <span class="t-name">Festival Operations Director</span>
-          <span class="t-role">Major North American Music Festival</span>
-        </footer>
-      </blockquote>
-      <blockquote class="testimonial-card reveal">
-        <p>Working with Dan on a campaign meant working with someone who reads every line of copy himself. The attention to brand fit was unlike anything we'd experienced.</p>
-        <footer>
-          <span class="t-name">Global Brand Director</span>
-          <span class="t-role">Consumer Lifestyle Brand</span>
-        </footer>
-      </blockquote>
-      <blockquote class="testimonial-card reveal">
-        <p>From first inquiry to the night of the event, communication was clear, fast, and professional. Our guests are still talking about the performance.</p>
-        <footer>
-          <span class="t-name">Event Producer</span>
-          <span class="t-role">Private Corporate Gala</span>
-        </footer>
-      </blockquote>
-    </div>
+<!-- QUOTES -->
+<section id="journal">
+  <div class="section-head rv">
+    <div><h2>From the <em>Journal.</em></h2></div>
+    <p>What our patrons whisper.</p>
+  </div>
+  <div class="quotes">
+    <div class="quote rv"><p>The most cinematic bottle on my dresser. Noir turned an ordinary Tuesday into a film noir.</p><div class="who"><b>Isabelle R.</b>Editor, Vogue Paris</div></div>
+    <div class="quote rv"><p>I've worn Ambre Solaire every day for two years. Strangers still stop me on the street.</p><div class="who"><b>Kenji T.</b>Architect, Kyoto</div></div>
+    <div class="quote rv"><p>Rose de Nuit is a letter from someone I used to know. Devastating. Perfect.</p><div class="who"><b>Amara S.</b>Novelist, Lagos</div></div>
   </div>
 </section>
 
-<!-- ============================================================
-     FAN ENGAGEMENT / NEWSLETTER
-     ============================================================ -->
-<section class="section newsletter-section" id="fanclub">
-  <div class="wrap newsletter-wrap">
-    <div class="newsletter-copy reveal">
-      <p class="eyebrow">Inner Circle</p>
-      <h2 class="section-title">Join the <em>fan club</em>.</h2>
-      <p class="section-sub" style="margin-bottom:0;">Early access to tickets, unreleased music previews, and direct updates — straight from the team, no algorithm in between.</p>
+<!-- NEWSLETTER -->
+<div class="news rv">
+  <h2>Enter the <em>Cercle.</em></h2>
+  <p>Private previews, limited editions, and the occasional letter from our perfumer.</p>
+  <form id="newsForm">
+    <input type="email" placeholder="your@email.com" required id="newsEmail">
+    <button class="btn primary" type="submit">Subscribe</button>
+  </form>
+  <div class="msg" id="newsMsg"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="brand">DESIRED<span style="color:var(--gold)">·</span>SCENTS</div>
+      <p class="about-txt">A slow-perfumery house crafting rare accords for the ones who wear a scent like a signature.</p>
     </div>
-    <form class="newsletter-form reveal" id="newsletterForm" novalidate>
-      <div class="field">
-        <label for="nlEmail">Email Address <span aria-hidden="true">*</span></label>
-        <div class="newsletter-input-row">
-          <input type="email" id="nlEmail" name="email" required placeholder="you@email.com" autocomplete="email">
-          <button type="submit" class="btn btn-solid">Subscribe</button>
-        </div>
-        <span class="field-error" role="alert"></span>
-      </div>
-      <p class="form-status" role="status" aria-live="polite"></p>
-      <p class="newsletter-fine">No spam. Unsubscribe anytime. By subscribing you agree to receive occasional updates.</p>
-    </form>
+    <div><h5>Maison</h5><ul><li><a href="#story">Our Story</a></li><li><a href="#">Atelier</a></li><li><a href="#">Perfumers</a></li><li><a href="#">Sustainability</a></li></ul></div>
+    <div><h5>Shop</h5><ul><li><a href="#collection">All Fragrances</a></li><li><a href="#">Discovery Sets</a></li><li><a href="#">Limited Editions</a></li><li><a href="#">Gifting</a></li></ul></div>
+    <div><h5>Service</h5><ul><li><a href="#">Contact</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#" id="footAdmin">Admin</a></li></ul></div>
   </div>
-</section>
-
-<!-- ============================================================
-     CONTACT MANAGEMENT
-     ============================================================ -->
-<section class="section" id="contact">
-  <div class="wrap">
-    <p class="eyebrow">Get in Touch</p>
-    <h2 class="section-title">Contact <em>Management</em></h2>
-    <p class="section-sub">Each inquiry is routed to the right team — no general inbox, no delays.</p>
-
-    <div class="contact-grid">
-      <div class="contact-card reveal">
-        <div class="contact-label">Booking &amp; Touring</div>
-        <a href="mailto:booking@danreynolds-mgmt.com" class="contact-value">booking@danreynolds-mgmt.com</a>
-        <div class="contact-note">Live appearances, festivals, private events</div>
-      </div>
-      <div class="contact-card reveal">
-        <div class="contact-label">Brand Partnerships</div>
-        <a href="mailto:partnerships@danreynolds-mgmt.com" class="contact-value">partnerships@danreynolds-mgmt.com</a>
-        <div class="contact-note">Endorsements, campaigns, collaborations</div>
-      </div>
-      <div class="contact-card reveal">
-        <div class="contact-label">Press &amp; Media</div>
-        <a href="mailto:press@danreynolds-mgmt.com" class="contact-value">press@danreynolds-mgmt.com</a>
-        <div class="contact-note">Interview requests, press credentials</div>
-      </div>
-      <div class="contact-card reveal">
-        <div class="contact-label">General Management</div>
-        <a href="mailto:management@danreynolds-mgmt.com" class="contact-value">management@danreynolds-mgmt.com</a>
-        <div class="contact-note">All other inquiries</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
-<footer class="site-footer">
-  <div class="wrap footer-top">
-    <div class="footer-brand">
-      <a href="#home" class="logo">DAN<span>REYNOLDS</span></a>
-      <p>Official artist management platform. Booking, press, and brand partnerships handled directly by the management team.</p>
-      <div class="social-row" aria-label="Social media links">
-        <a href="#" aria-label="Instagram" class="social-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-        </a>
-        <a href="#" aria-label="X (formerly Twitter)" class="social-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H2l8.1-9.3L1.5 2h7l4.9 6.4L18.9 2z"/></svg>
-        </a>
-        <a href="#" aria-label="YouTube" class="social-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="#" aria-label="TikTok" class="social-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 2.5c.5 2.4 2 4 4.5 4.3v3a8 8 0 0 1-4.5-1.4v6.4a5.7 5.7 0 1 1-5-5.6v3a2.7 2.7 0 1 0 2 2.6V2.5h3z"/></svg>
-        </a>
-        <a href="#" aria-label="Spotify" class="social-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 9.5c3-1 7-0.5 9.5 1M7 13c2.5-0.8 5.5-0.4 7.8 0.9M7.2 16.2c2-0.6 4.3-0.3 6 0.7" stroke-linecap="round"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="#about">About</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#music">Music</a>
-        <a href="#tour">Tour Dates</a>
-      </div>
-      <div class="footer-col">
-        <h4>Business</h4>
-        <a href="#partnerships">Partnerships</a>
-        <a href="#booking">Booking</a>
-        <a href="#press">Press Kit</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Use</a>
-        <a href="#">Cookie Policy</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap footer-bottom">
-    <p>© 2026 Dan Reynolds Management. All rights reserved.</p>
-    <p>Site built for editorial and demonstration purposes.</p>
+  <div class="foot-bottom">
+    <span>© 2026 Desired Scents. All rights reserved.</span>
+    <span>Crafted in Paris · Bottled in Grasse</span>
   </div>
 </footer>
 
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- CART DRAWER -->
+<aside class="drawer" id="cartDrawer" aria-hidden="true">
+  <header><h3>Your Coffret</h3><button class="close" data-close>✕</button></header>
+  <div class="body" id="cartBody"></div>
+  <div class="foot" id="cartFoot" style="display:none">
+    <div class="totals">
+      <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span id="sumSub">€0</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Shipping</span><span>Complimentary</span></div>
+      <div class="grand"><span>Total</span><b id="sumGrand">€0</b></div>
+    </div>
+    <button class="btn primary" style="width:100%;justify-content:center" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<!-- WISHLIST DRAWER -->
+<aside class="drawer" id="wishDrawer" aria-hidden="true">
+  <header><h3>Wishlist</h3><button class="close" data-close>✕</button></header>
+  <div class="body" id="wishBody"></div>
+</aside>
+
+<!-- SEARCH DRAWER -->
+<aside class="drawer" id="searchDrawer" aria-hidden="true">
+  <header><h3>Search</h3><button class="close" data-close>✕</button></header>
+  <div class="body">
+    <input id="searchInput" placeholder="Search fragrances, notes..." style="width:100%;padding:14px 18px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;outline:none;margin-bottom:20px" />
+    <div id="searchResults"></div>
+  </div>
+</aside>
+
+<!-- AUTH DRAWER -->
+<aside class="drawer" id="authDrawer" aria-hidden="true">
+  <header><h3>Account</h3><button class="close" data-close>✕</button></header>
+  <div class="body auth-body" id="authBody"></div>
+</aside>
+
+<!-- ADMIN DRAWER -->
+<aside class="drawer" id="adminDrawer" aria-hidden="true" style="width:min(520px,100%)">
+  <header><h3>Atelier · Admin</h3><button class="close" data-close>✕</button></header>
+  <div class="body admin-body" id="adminBody"></div>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="prodModal"><div class="modal-inner" id="prodModalInner"></div></div>
+
+<!-- TOASTS -->
+<div class="toast-wrap" id="toasts"></div>
+
 <script>
-(function(){
-  "use strict";
+/* =========================================================
+   DESIRED SCENTS — Vanilla JS boutique
+   Firebase-ready. Config left as placeholder; falls back to
+   in-memory + localStorage so the site is fully functional
+   without any backend.
+   ========================================================= */
 
-  /* -------------------------------------------------
-     HEADER SCROLL STATE
-  ------------------------------------------------- */
-  var header = document.getElementById('siteHeader');
-  function onScroll(){
-    if(window.scrollY > 40){ header.classList.add('scrolled'); }
-    else{ header.classList.remove('scrolled'); }
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+// ---------- Firebase (optional) ----------
+// To activate: replace the config below with your Firebase project's
+// web app config, then uncomment the CDN imports in <head>. The rest
+// of the site auto-detects and uses localStorage otherwise.
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_DOMAIN.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "SENDER_ID",
+  appId: "APP_ID"
+};
+const FIREBASE_ENABLED = false; // flip to true after configuring
 
-  /* -------------------------------------------------
-     MOBILE MENU
-  ------------------------------------------------- */
-  var menuToggle = document.getElementById('menuToggle');
-  var navMobile = document.getElementById('navMobile');
+// ---------- Data ----------
+const PRODUCTS = [
+  {id:'noir',name:'Noir Absolu',cat:'Oriental',price:245,label:'NOIR',subtitle:'Extrait de Parfum · 100ml',
+    desc:'A midnight composition of Assam oud, black rose and smoked leather. Cinematic, unrepentant, unforgettable.',
+    top:['Pink Pepper','Bergamot'],heart:['Black Rose','Saffron'],base:['Oud Assam','Leather','Amber'],
+    longevity:9,projection:8,sillage:9,intensity:10,season:'Autumn · Winter',occasion:'Evening'},
+  {id:'rose',name:'Rose de Nuit',cat:'Floral',price:198,label:'ROSE',subtitle:'Eau de Parfum · 100ml',
+    desc:'A rose garden after midnight rain — dewy, velvet, whispered honey.',
+    top:['Lychee','Pink Pepper'],heart:['Damask Rose','Peony','Iris'],base:['Musk','Sandalwood','Honey'],
+    longevity:7,projection:6,sillage:7,intensity:6,season:'Spring · Summer',occasion:'Day · Romance'},
+  {id:'ambre',name:'Ambre Solaire',cat:'Oriental',price:220,label:'AMBRE',subtitle:'Eau de Parfum · 100ml',
+    desc:'Golden hour bottled — warm amber, salted caramel, sun-drunk sandalwood.',
+    top:['Bergamot','Mandarin'],heart:['Amber','Benzoin','Ylang'],base:['Sandalwood','Vanilla','Tonka'],
+    longevity:8,projection:7,sillage:7,intensity:7,season:'All Year',occasion:'Signature'},
+  {id:'oud',name:'Oud Impérial',cat:'Woody',price:320,label:'OUD',subtitle:'Extrait de Parfum · 75ml',
+    desc:'Aged nine years. Deep, resinous, animalic. For those who need no announcement.',
+    top:['Saffron','Cinnamon'],heart:['Oud','Rose','Cedar'],base:['Amber','Patchouli','Musk'],
+    longevity:10,projection:9,sillage:10,intensity:10,season:'Autumn · Winter',occasion:'Evening · Formal'},
+  {id:'vert',name:'Vert Céleste',cat:'Fresh',price:175,label:'VERT',subtitle:'Eau de Parfum · 100ml',
+    desc:'Cool moss, crushed fig leaf and mountain air. A morning breath.',
+    top:['Yuzu','Green Tea','Basil'],heart:['Fig Leaf','Neroli','Lily'],base:['Vetiver','White Musk','Moss'],
+    longevity:6,projection:6,sillage:6,intensity:5,season:'Spring · Summer',occasion:'Day · Office'},
+  {id:'velours',name:'Velours de Vanille',cat:'Gourmand',price:210,label:'VELOURS',subtitle:'Eau de Parfum · 100ml',
+    desc:'Madagascar vanilla, warm praline, a curl of tobacco smoke. Comfort, elevated.',
+    top:['Bourbon Vanilla','Pear'],heart:['Praline','Tonka','Cocoa'],base:['Tobacco','Sandalwood','Amber'],
+    longevity:9,projection:7,sillage:8,intensity:8,season:'Autumn · Winter',occasion:'Evening · Intimate'},
+  {id:'iris',name:'Iris Silence',cat:'Floral',price:265,label:'IRIS',subtitle:'Extrait de Parfum · 75ml',
+    desc:'Powdered iris pallida on cold marble. Restrained. Sculptural. A hush.',
+    top:['Aldehyde','Bergamot'],heart:['Iris Pallida','Violet','Orris'],base:['White Musk','Sandalwood','Amber'],
+    longevity:7,projection:5,sillage:6,intensity:6,season:'Spring · Winter',occasion:'Signature'},
+  {id:'thé',name:'Thé Noir',cat:'Fresh',price:185,label:'THÉ',subtitle:'Eau de Parfum · 100ml',
+    desc:'Smoked black tea, dried apricot, and a slice of leather-bound calm.',
+    top:['Bergamot','Black Tea'],heart:['Apricot','Osmanthus','Rose'],base:['Leather','Vanilla','Musk'],
+    longevity:7,projection:6,sillage:7,intensity:6,season:'Autumn · All Year',occasion:'Day · Intellect'},
+  {id:'safran',name:'Safran Impérial',cat:'Oriental',price:290,label:'SAFRAN',subtitle:'Extrait de Parfum · 75ml',
+    desc:'Persian saffron threads, honeyed leather, and a distant cedar fire.',
+    top:['Saffron','Cardamom','Pink Pepper'],heart:['Rose','Leather','Honey'],base:['Cedar','Oud','Amber'],
+    longevity:9,projection:8,sillage:8,intensity:9,season:'Autumn · Winter',occasion:'Evening'},
+  {id:'lune',name:'Clair de Lune',cat:'Floral',price:195,label:'LUNE',subtitle:'Eau de Parfum · 100ml',
+    desc:'Night-blooming jasmine, moonstone musk, and a single drop of gardenia dew.',
+    top:['Aldehyde','Neroli'],heart:['Jasmine Sambac','Gardenia','Tuberose'],base:['White Musk','Sandalwood'],
+    longevity:7,projection:7,sillage:7,intensity:6,season:'Spring · Summer',occasion:'Romance'},
+  {id:'boisé',name:'Boisé Sacré',cat:'Woody',price:240,label:'BOISÉ',subtitle:'Eau de Parfum · 100ml',
+    desc:'Incense curling through a cedar cathedral. Meditative, tall, blue.',
+    top:['Elemi','Pink Pepper'],heart:['Cedar','Incense','Cypress'],base:['Vetiver','Amber','Guaiac'],
+    longevity:8,projection:7,sillage:7,intensity:7,season:'All Year',occasion:'Signature'},
+  {id:'miel',name:'Miel Sauvage',cat:'Gourmand',price:205,label:'MIEL',subtitle:'Eau de Parfum · 100ml',
+    desc:'Wildflower honey, sun-warmed skin, and a wisp of orange blossom.',
+    top:['Orange Blossom','Bergamot'],heart:['Honey','Beeswax','Mimosa'],base:['Tonka','Sandalwood','Amber'],
+    longevity:7,projection:7,sillage:7,intensity:7,season:'Spring · Autumn',occasion:'Day · Romance'}
+];
 
-  function closeMenu(){
-    navMobile.classList.remove('open');
-    menuToggle.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded','false');
-    document.body.style.overflow = '';
+// ---------- State ----------
+const state = {
+  cart: JSON.parse(localStorage.getItem('ds_cart')||'[]'),
+  wish: JSON.parse(localStorage.getItem('ds_wish')||'[]'),
+  user: JSON.parse(localStorage.getItem('ds_user')||'null'),
+  filter:'all'
+};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const eur = n => '€'+n.toLocaleString('en-US');
+const save = () => { localStorage.setItem('ds_cart',JSON.stringify(state.cart)); localStorage.setItem('ds_wish',JSON.stringify(state.wish)); localStorage.setItem('ds_user',JSON.stringify(state.user)); };
+
+// ---------- Toasts ----------
+function toast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),3200);}
+
+// ---------- Rendering ----------
+function bottleHTML(label){return `<div class="mini-bottle"><div class="mini-label">${label}</div></div>`;}
+
+function productCard(p){
+  const wished = state.wish.includes(p.id);
+  return `<article class="card rv" data-cat="${p.cat}">
+    <div class="thumb">
+      <span class="tag">${p.cat}</span>
+      <button class="fav ${wished?'on':''}" data-fav="${p.id}" aria-label="Wishlist">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="${wished?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>
+      </button>
+      ${bottleHTML(p.label)}
+    </div>
+    <div class="meta">${p.subtitle}</div>
+    <h3>${p.name}</h3>
+    <div class="dna">
+      <div class="dna-row"><span>Longev.</span><div class="dna-bar"><i style="width:${p.longevity*10}%"></i></div><span>${p.longevity}</span></div>
+      <div class="dna-row"><span>Projection</span><div class="dna-bar"><i style="width:${p.projection*10}%"></i></div><span>${p.projection}</span></div>
+      <div class="dna-row"><span>Sillage</span><div class="dna-bar"><i style="width:${p.sillage*10}%"></i></div><span>${p.sillage}</span></div>
+    </div>
+    <div class="row">
+      <div class="price"><small>from</small>${eur(p.price)}</div>
+      <button class="add" data-add="${p.id}">Add</button>
+    </div>
+    <button class="add" data-view="${p.id}" style="position:absolute;inset:0;background:transparent;color:transparent;z-index:1"></button>
+  </article>`;
+}
+
+function renderProducts(){
+  const list = state.filter==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===state.filter);
+  $('#productGrid').innerHTML = list.map(productCard).join('');
+  observeReveals();
+  // trigger DNA fill after mount
+  setTimeout(()=>$$('#productGrid .dna-bar i').forEach(el=>el.style.width=el.style.width),50);
+}
+
+function renderCart(){
+  const body=$('#cartBody'), foot=$('#cartFoot');
+  if(!state.cart.length){
+    body.innerHTML=`<div class="empty"><div class="display">✦</div><p>Your coffret awaits.</p><p style="margin-top:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase">Discover the collection.</p></div>`;
+    foot.style.display='none';
+    $('#cartBadge').style.display='none';
+    return;
   }
-  function openMenu(){
-    navMobile.classList.add('open');
-    menuToggle.classList.add('open');
-    menuToggle.setAttribute('aria-expanded','true');
-    document.body.style.overflow = 'hidden';
+  body.innerHTML = state.cart.map(item=>{
+    const p = PRODUCTS.find(x=>x.id===item.id); if(!p) return '';
+    return `<div class="line-item">
+      <div class="li-thumb"></div>
+      <div>
+        <h4>${p.name}</h4>
+        <div class="li-meta">${p.subtitle}</div>
+        <div class="qty">
+          <button data-qty="-" data-id="${p.id}">−</button><span>${item.q}</span><button data-qty="+" data-id="${p.id}">+</button>
+        </div>
+      </div>
+      <div>
+        <div class="li-price">${eur(p.price*item.q)}</div>
+        <a class="li-remove" data-rm="${p.id}">Remove</a>
+      </div>
+    </div>`;
+  }).join('');
+  const sub = state.cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.id===i.id);return s+(p?p.price*i.q:0);},0);
+  $('#sumSub').textContent=eur(sub);
+  $('#sumGrand').textContent=eur(sub);
+  foot.style.display='block';
+  const count = state.cart.reduce((s,i)=>s+i.q,0);
+  const b=$('#cartBadge'); b.textContent=count; b.style.display='grid';
+}
+
+function renderWish(){
+  const body=$('#wishBody');
+  if(!state.wish.length){
+    body.innerHTML=`<div class="empty"><div class="display">♡</div><p>No fragrances saved yet.</p></div>`;
+    $('#wishBadge').style.display='none'; return;
   }
-  menuToggle.addEventListener('click', function(){
-    if(navMobile.classList.contains('open')){ closeMenu(); } else { openMenu(); }
+  body.innerHTML = state.wish.map(id=>{
+    const p=PRODUCTS.find(x=>x.id===id); if(!p) return '';
+    return `<div class="line-item">
+      <div class="li-thumb"></div>
+      <div><h4>${p.name}</h4><div class="li-meta">${p.subtitle}</div>
+        <a class="li-remove" data-fav="${p.id}" style="margin-top:8px;color:var(--gold)">Move to cart</a>
+      </div>
+      <a class="li-remove" data-fav="${p.id}">Remove</a>
+    </div>`;
+  }).join('');
+  const b=$('#wishBadge'); b.textContent=state.wish.length; b.style.display='grid';
+}
+
+function openProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id); if(!p) return;
+  $('#prodModalInner').innerHTML = `
+    <button class="close-modal" data-close>✕</button>
+    <div class="modal-visual">${bottleHTML(p.label)}</div>
+    <div class="modal-body">
+      <div class="cat">${p.cat} · ${p.subtitle}</div>
+      <h2>${p.name}</h2>
+      <div class="subtitle">${p.season} · ${p.occasion}</div>
+      <p class="desc">${p.desc}</p>
+      <div class="dna">
+        <div class="dna-row"><span>Longev.</span><div class="dna-bar"><i style="width:${p.longevity*10}%"></i></div><span>${p.longevity}</span></div>
+        <div class="dna-row"><span>Projection</span><div class="dna-bar"><i style="width:${p.projection*10}%"></i></div><span>${p.projection}</span></div>
+        <div class="dna-row"><span>Sillage</span><div class="dna-bar"><i style="width:${p.sillage*10}%"></i></div><span>${p.sillage}</span></div>
+        <div class="dna-row"><span>Intensity</span><div class="dna-bar"><i style="width:${p.intensity*10}%"></i></div><span>${p.intensity}</span></div>
+      </div>
+      <div class="attr-grid">
+        <div class="attr"><span>Top</span><b>${p.top.join(' · ')}</b></div>
+        <div class="attr"><span>Heart</span><b>${p.heart.join(' · ')}</b></div>
+        <div class="attr"><span>Base</span><b>${p.base.join(' · ')}</b></div>
+        <div class="attr"><span>Occasion</span><b>${p.occasion}</b></div>
+      </div>
+      <div class="price">${eur(p.price)}</div>
+      <div class="modal-actions">
+        <button class="btn primary" data-add="${p.id}">Add to Coffret</button>
+        <button class="btn ghost" data-fav="${p.id}">${state.wish.includes(p.id)?'Wishlisted':'Wishlist'}</button>
+      </div>
+    </div>`;
+  toggle('prodModal',true);
+}
+
+// ---------- Drawer / Overlay ----------
+function toggle(id,on){
+  const el=$('#'+id), ov=$('#overlay');
+  el.classList.toggle('on',on);
+  el.setAttribute('aria-hidden', on?'false':'true');
+  // Show overlay if any drawer/modal on
+  const any = $$('.drawer.on').length || $$('.modal.on').length;
+  ov.classList.toggle('on', !!any);
+  document.body.style.overflow = any?'hidden':'';
+}
+function closeAll(){$$('.drawer.on,.modal.on').forEach(e=>{e.classList.remove('on');e.setAttribute('aria-hidden','true');});$('#overlay').classList.remove('on');document.body.style.overflow='';}
+
+// ---------- Cart / Wish actions ----------
+function addToCart(id,q=1){
+  const ex=state.cart.find(i=>i.id===id);
+  if(ex) ex.q+=q; else state.cart.push({id,q});
+  save(); renderCart(); toast('Added to coffret');
+}
+function toggleWish(id){
+  const i=state.wish.indexOf(id);
+  if(i>=0){state.wish.splice(i,1); toast('Removed from wishlist');}
+  else{state.wish.push(id); toast('Saved to wishlist');}
+  save(); renderWish(); renderProducts();
+}
+
+// ---------- Auth (Firebase or local) ----------
+async function signUp(email,pw,name){
+  if(FIREBASE_ENABLED && window.fb){
+    const {createUserWithEmailAndPassword,updateProfile} = window.fb.auth;
+    const cred = await createUserWithEmailAndPassword(window.fb.authInst,email,pw);
+    if(name) await updateProfile(cred.user,{displayName:name});
+    return {email:cred.user.email,name:name||email.split('@')[0],role:'customer'};
+  }
+  // local fallback
+  if(pw.length<6) throw new Error('Password must be at least 6 characters');
+  const users = JSON.parse(localStorage.getItem('ds_users')||'{}');
+  if(users[email]) throw new Error('Account already exists');
+  users[email]={pw,name:name||email.split('@')[0],role: email==='admin@desiredscents.com'?'admin':'customer'};
+  localStorage.setItem('ds_users',JSON.stringify(users));
+  return {email,name:users[email].name,role:users[email].role};
+}
+async function signIn(email,pw){
+  if(FIREBASE_ENABLED && window.fb){
+    const {signInWithEmailAndPassword} = window.fb.auth;
+    const cred = await signInWithEmailAndPassword(window.fb.authInst,email,pw);
+    const role = email==='admin@desiredscents.com'?'admin':'customer';
+    return {email:cred.user.email,name:cred.user.displayName||email.split('@')[0],role};
+  }
+  const users = JSON.parse(localStorage.getItem('ds_users')||'{}');
+  if(!users[email]||users[email].pw!==pw) throw new Error('Invalid email or password');
+  return {email,name:users[email].name,role:users[email].role};
+}
+function signOut(){state.user=null;save();renderAuth();toast('Signed out');}
+
+function renderAuth(tab='signin'){
+  const body=$('#authBody');
+  if(state.user){
+    body.innerHTML = `<div class="signed">
+      <div class="avatar">${(state.user.name||'?')[0].toUpperCase()}</div>
+      <h4>${state.user.name}</h4>
+      <p>${state.user.email}</p>
+      <div class="role">${state.user.role}</div>
+      <button class="btn ghost" style="width:100%;justify-content:center;margin-bottom:10px" id="viewOrders">Order History</button>
+      ${state.user.role==='admin'?'<button class="btn primary" style="width:100%;justify-content:center;margin-bottom:10px" id="openAdminBtn">Open Atelier · Admin</button>':''}
+      <button class="btn ghost" style="width:100%;justify-content:center" id="signOutBtn">Sign Out</button>
+    </div>`;
+    $('#signOutBtn').onclick=signOut;
+    if($('#openAdminBtn')) $('#openAdminBtn').onclick=()=>{closeAll();openAdmin();};
+    $('#viewOrders').onclick=()=>{
+      const orders=JSON.parse(localStorage.getItem('ds_orders_'+state.user.email)||'[]');
+      toast(orders.length?`${orders.length} previous order(s)`:'No orders yet');
+    };
+    return;
+  }
+  body.innerHTML = `
+    <div class="auth-tabs">
+      <button class="${tab==='signin'?'on':''}" data-tab="signin">Sign In</button>
+      <button class="${tab==='signup'?'on':''}" data-tab="signup">Create</button>
+    </div>
+    <form class="auth-form" id="authForm">
+      ${tab==='signup'?'<label>Name</label><input name="name" required placeholder="Your name">':''}
+      <label>Email</label><input name="email" type="email" required placeholder="you@email.com">
+      <label>Password</label><input name="pw" type="password" required minlength="6" placeholder="At least 6 characters">
+      <button class="btn primary" type="submit">${tab==='signin'?'Enter':'Create Account'}</button>
+      <div class="auth-msg" id="authMsg"></div>
+      <p style="font-size:11px;letter-spacing:.1em;color:var(--ink-dim);margin-top:14px;text-align:center;line-height:1.6">
+        ${tab==='signin'?'Try <b style="color:var(--gold-2)">admin@desiredscents.com</b><br>with any 6+ char password for admin access.':'Use <b style="color:var(--gold-2)">admin@desiredscents.com</b> to create an admin account.'}
+      </p>
+    </form>`;
+  $$('#authBody [data-tab]').forEach(b=>b.onclick=()=>renderAuth(b.dataset.tab));
+  $('#authForm').onsubmit=async e=>{
+    e.preventDefault();
+    const fd=new FormData(e.target);
+    const msg=$('#authMsg');msg.textContent='';msg.classList.remove('ok');
+    try{
+      const u = tab==='signin' ? await signIn(fd.get('email'),fd.get('pw')) : await signUp(fd.get('email'),fd.get('pw'),fd.get('name'));
+      state.user=u; save(); renderAuth(); toast('Welcome, '+u.name);
+    }catch(err){msg.textContent=err.message;}
+  };
+}
+
+// ---------- Admin ----------
+function openAdmin(){
+  if(!state.user || state.user.role!=='admin'){toast('Admin access required');toggle('authDrawer',true);renderAuth();return;}
+  renderAdmin();
+  toggle('adminDrawer',true);
+}
+function renderAdmin(){
+  const custom = JSON.parse(localStorage.getItem('ds_custom_products')||'[]');
+  const orders = JSON.parse(localStorage.getItem('ds_all_orders')||'[]');
+  const revenue = orders.reduce((s,o)=>s+(o.total||0),0);
+  $('#adminBody').innerHTML = `
+    <div class="admin-stats">
+      <div class="admin-stat"><span>Products</span><b>${PRODUCTS.length + custom.length}</b></div>
+      <div class="admin-stat"><span>Orders</span><b>${orders.length}</b></div>
+      <div class="admin-stat"><span>Revenue</span><b>${eur(revenue)}</b></div>
+    </div>
+    <h4>Add Product</h4>
+    <form class="admin-form" id="addProdForm">
+      <input name="name" placeholder="Fragrance name" required>
+      <div class="grid2">
+        <input name="label" placeholder="Label (NOIR)" required maxlength="10">
+        <input name="price" type="number" placeholder="Price €" required min="1">
+      </div>
+      <div class="grid2">
+        <select name="cat" required><option value="">Category</option><option>Woody</option><option>Floral</option><option>Oriental</option><option>Fresh</option><option>Gourmand</option></select>
+        <input name="subtitle" placeholder="Eau de Parfum · 100ml">
+      </div>
+      <textarea name="desc" placeholder="Description" rows="2"></textarea>
+      <button class="btn primary" type="submit" style="justify-content:center">Add to Collection</button>
+    </form>
+    <h4>Custom Products (${custom.length})</h4>
+    <div class="admin-list">
+      ${custom.length ? custom.map(p=>`<div class="admin-item"><span>${p.name} · <b style="color:var(--gold-2)">${eur(p.price)}</b></span><button class="del" data-delp="${p.id}">Delete</button></div>`).join('') : '<p style="color:var(--ink-dim);font-size:13px;padding:8px">No custom products yet.</p>'}
+    </div>
+    <h4>Recent Orders (${orders.length})</h4>
+    <div class="admin-list">
+      ${orders.length ? orders.slice(-10).reverse().map(o=>`<div class="admin-item"><span>${o.email} · ${new Date(o.date).toLocaleDateString()}</span><b style="color:var(--gold-2)">${eur(o.total)}</b></div>`).join('') : '<p style="color:var(--ink-dim);font-size:13px;padding:8px">No orders yet.</p>'}
+    </div>
+  `;
+  $('#addProdForm').onsubmit=e=>{
+    e.preventDefault();
+    const fd=new FormData(e.target);
+    const p={id:'cx'+Date.now(),name:fd.get('name'),label:fd.get('label').toUpperCase(),price:+fd.get('price'),cat:fd.get('cat'),
+      subtitle:fd.get('subtitle')||'Eau de Parfum · 100ml',desc:fd.get('desc')||'A new whisper from the atelier.',
+      top:['—'],heart:['—'],base:['—'],longevity:7,projection:7,sillage:7,intensity:7,season:'All Year',occasion:'Signature'};
+    custom.push(p);
+    localStorage.setItem('ds_custom_products',JSON.stringify(custom));
+    PRODUCTS.push(p);
+    renderProducts(); renderAdmin(); toast('Product added');
+    e.target.reset();
+  };
+  $$('#adminBody [data-delp]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.delp;
+    const list=custom.filter(p=>p.id!==id);
+    localStorage.setItem('ds_custom_products',JSON.stringify(list));
+    const i=PRODUCTS.findIndex(p=>p.id===id); if(i>-1)PRODUCTS.splice(i,1);
+    renderProducts(); renderAdmin(); toast('Product removed');
   });
-  navMobile.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', closeMenu);
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ closeMenu(); }
-  });
+}
+// Load persisted custom products
+(function(){const c=JSON.parse(localStorage.getItem('ds_custom_products')||'[]');c.forEach(p=>{if(!PRODUCTS.find(x=>x.id===p.id))PRODUCTS.push(p);});})();
 
-  /* -------------------------------------------------
-     SCROLL REVEAL (IntersectionObserver)
-  ------------------------------------------------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+// ---------- Search ----------
+$('#searchInput').oninput=e=>{
+  const q=e.target.value.toLowerCase().trim();
+  const res = !q ? PRODUCTS : PRODUCTS.filter(p =>
+    p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) ||
+    [...p.top,...p.heart,...p.base].join(' ').toLowerCase().includes(q));
+  $('#searchResults').innerHTML = res.length ? res.slice(0,8).map(p=>`
+    <div class="line-item" style="cursor:pointer" data-view="${p.id}">
+      <div class="li-thumb"></div>
+      <div><h4>${p.name}</h4><div class="li-meta">${p.cat} · ${p.subtitle}</div></div>
+      <div class="li-price">${eur(p.price)}</div>
+    </div>`).join('') : '<p style="color:var(--ink-dim);text-align:center;padding:20px">No matches.</p>';
+};
+
+// ---------- Global click handler ----------
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-add],[data-fav],[data-view],[data-qty],[data-rm],[data-close],[data-filter]');
+  if(!t) return;
+  if(t.dataset.add){ addToCart(t.dataset.add); e.stopPropagation(); }
+  else if(t.dataset.fav){ toggleWish(t.dataset.fav); e.stopPropagation(); }
+  else if(t.dataset.view){ openProduct(t.dataset.view); }
+  else if(t.dataset.qty){
+    const it=state.cart.find(i=>i.id===t.dataset.id); if(!it) return;
+    it.q += t.dataset.qty==='+'?1:-1;
+    if(it.q<=0) state.cart = state.cart.filter(i=>i.id!==t.dataset.id);
+    save(); renderCart();
   }
+  else if(t.dataset.rm){ state.cart=state.cart.filter(i=>i.id!==t.dataset.rm); save(); renderCart(); }
+  else if('close' in t.dataset){ closeAll(); }
+  else if(t.dataset.filter){
+    state.filter=t.dataset.filter;
+    $$('#filters .chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===state.filter));
+    renderProducts();
+  }
+});
 
-  /* -------------------------------------------------
-     GALLERY FILTERS
-  ------------------------------------------------- */
-  var filterBtns = document.querySelectorAll('.filter-btn');
-  var galleryItems = document.querySelectorAll('.gallery-item');
-  filterBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      filterBtns.forEach(function(b){
-        b.classList.remove('active');
-        b.setAttribute('aria-selected','false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected','true');
-      var filter = btn.getAttribute('data-filter');
-      galleryItems.forEach(function(item){
-        var cat = item.getAttribute('data-cat');
-        if(filter === 'all' || cat === filter){
-          item.classList.remove('hidden');
-        } else {
-          item.classList.add('hidden');
-        }
-      });
+// Nav wiring
+$('#openCart').onclick=()=>toggle('cartDrawer',true);
+$('#openWish').onclick=()=>toggle('wishDrawer',true);
+$('#openSearch').onclick=()=>{toggle('searchDrawer',true);setTimeout(()=>$('#searchInput').focus(),400);};
+$('#openAuth').onclick=()=>{renderAuth();toggle('authDrawer',true);};
+$('#footAdmin').onclick=e=>{e.preventDefault();openAdmin();};
+$('#overlay').onclick=closeAll;
+$('#hamburger').onclick=()=>$('#navLinks').classList.toggle('mobile-open');
+$$('#navLinks a').forEach(a=>a.onclick=()=>$('#navLinks').classList.remove('mobile-open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+
+// Checkout
+$('#checkoutBtn').onclick=()=>{
+  if(!state.user){toast('Please sign in to checkout');closeAll();toggle('authDrawer',true);renderAuth();return;}
+  const total = state.cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.id===i.id);return s+(p?p.price*i.q:0);},0);
+  const order = {id:'DS'+Date.now(),email:state.user.email,items:state.cart,total,date:Date.now()};
+  const mine = JSON.parse(localStorage.getItem('ds_orders_'+state.user.email)||'[]'); mine.push(order); localStorage.setItem('ds_orders_'+state.user.email,JSON.stringify(mine));
+  const all = JSON.parse(localStorage.getItem('ds_all_orders')||'[]'); all.push(order); localStorage.setItem('ds_all_orders',JSON.stringify(all));
+  state.cart=[]; save(); renderCart(); closeAll();
+  toast('Order placed · '+order.id);
+};
+
+// Newsletter
+$('#newsForm').onsubmit=async e=>{
+  e.preventDefault();
+  const email=$('#newsEmail').value;
+  const msg=$('#newsMsg');
+  if(FIREBASE_ENABLED && window.fb){
+    try{
+      const {addDoc,collection,serverTimestamp}=window.fb.fs;
+      await addDoc(collection(window.fb.dbInst,'newsletter'),{email,at:serverTimestamp()});
+    }catch{}
+  }
+  const list=JSON.parse(localStorage.getItem('ds_news')||'[]'); list.push({email,at:Date.now()}); localStorage.setItem('ds_news',JSON.stringify(list));
+  msg.textContent='✓ Welcome to the Cercle.';
+  e.target.reset();
+  setTimeout(()=>msg.textContent='',4000);
+};
+
+// Scroll nav + reveal
+addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>30));
+let io;
+function observeReveals(){
+  if(io) io.disconnect();
+  io = new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+  $$('.rv:not(.in)').forEach(el=>io.observe(el));
+}
+
+// Loader
+addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('off'),700));
+
+// Init
+renderProducts();
+renderCart();
+renderWish();
+
+// ---------- Firebase init (only if enabled) ----------
+if(FIREBASE_ENABLED){
+  (async()=>{
+    const app = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+    const auth = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+    const fs = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+    const st = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js');
+    const appInst = app.initializeApp(firebaseConfig);
+    window.fb = {
+      app,auth,fs,st,
+      appInst,
+      authInst: auth.getAuth(appInst),
+      dbInst: fs.getFirestore(appInst),
+      storageInst: st.getStorage(appInst)
+    };
+    auth.onAuthStateChanged(window.fb.authInst,u=>{
+      if(u){state.user={email:u.email,name:u.displayName||u.email.split('@')[0],role:u.email==='admin@desiredscents.com'?'admin':'customer'};save();renderAuth();}
     });
-  });
-
-  /* -------------------------------------------------
-     FORM VALIDATION HELPERS
-  ------------------------------------------------- */
-  function showError(field, message){
-    field.classList.add('invalid');
-    var errorEl = field.parentElement.querySelector('.field-error');
-    if(errorEl){ errorEl.textContent = message; }
-  }
-  function clearError(field){
-    field.classList.remove('invalid');
-    var errorEl = field.parentElement.querySelector('.field-error');
-    if(errorEl){ errorEl.textContent = ''; }
-  }
-  function isValidEmail(value){
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
-  function validateForm(form){
-    var valid = true;
-    var fields = form.querySelectorAll('input[required], textarea[required], select[required]');
-    fields.forEach(function(field){
-      clearError(field);
-      var value = field.value.trim();
-      if(!value){
-        showError(field, 'This field is required.');
-        valid = false;
-        return;
-      }
-      if(field.type === 'email' && !isValidEmail(value)){
-        showError(field, 'Please enter a valid email address.');
-        valid = false;
-        return;
-      }
-      if(field.hasAttribute('minlength') && value.length < parseInt(field.getAttribute('minlength'),10)){
-        showError(field, 'Please provide at least ' + field.getAttribute('minlength') + ' characters.');
-        valid = false;
-        return;
-      }
-    });
-    return valid;
-  }
-
-  function attachLiveValidation(form){
-    form.querySelectorAll('input, textarea, select').forEach(function(field){
-      field.addEventListener('blur', function(){
-        if(field.hasAttribute('required') || field.value.trim()){
-          var value = field.value.trim();
-          if(field.hasAttribute('required') && !value){
-            showError(field, 'This field is required.');
-          } else if(field.type === 'email' && value && !isValidEmail(value)){
-            showError(field, 'Please enter a valid email address.');
-          } else {
-            clearError(field);
-          }
-        }
-      });
-      field.addEventListener('input', function(){
-        if(field.classList.contains('invalid')){ clearError(field); }
-      });
-    });
-  }
-
-  function handleSubmit(formId, successMessage){
-    var form = document.getElementById(formId);
-    if(!form) return;
-    attachLiveValidation(form);
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      var statusEl = form.querySelector('.form-status');
-      if(validateForm(form)){
-        var submitBtn = form.querySelector('.form-submit, button[type="submit"]');
-        if(submitBtn){ submitBtn.disabled = true; }
-        if(statusEl){
-          statusEl.textContent = 'Sending...';
-          statusEl.classList.remove('error');
-        }
-        setTimeout(function(){
-          if(statusEl){ statusEl.textContent = successMessage; }
-          if(submitBtn){ submitBtn.disabled = false; }
-          form.reset();
-        }, 900);
-      } else {
-        if(statusEl){
-          statusEl.textContent = 'Please correct the highlighted fields.';
-          statusEl.classList.add('error');
-        }
-        var firstInvalid = form.querySelector('.invalid');
-        if(firstInvalid){ firstInvalid.focus(); }
-      }
-    });
-  }
-
-  handleSubmit('partnershipForm', 'Thank you — your partnership inquiry has been received.');
-  handleSubmit('bookingForm', 'Thank you — your booking request has been received.');
-  handleSubmit('newsletterForm', 'You\'re subscribed. Welcome to the inner circle.');
-
-  /* -------------------------------------------------
-     SMOOTH ANCHOR SCROLL OFFSET (account for fixed header)
-  ------------------------------------------------- */
-  document.querySelectorAll('a[href^="#"]').forEach(function(link){
-    link.addEventListener('click', function(e){
-      var id = link.getAttribute('href');
-      if(id.length > 1){
-        var target = document.querySelector(id);
-        if(target){
-          e.preventDefault();
-          var top = target.getBoundingClientRect().top + window.pageYOffset - 86;
-          window.scrollTo({top: top, behavior:'smooth'});
-        }
-      }
-    });
-  });
-
-})();
+  })().catch(err=>console.warn('Firebase init skipped:',err.message));
+}
 </script>
-
 </body>
 </html>
